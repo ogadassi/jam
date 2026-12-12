@@ -2,8 +2,10 @@
 // Stage 2 replaces what is behind these functions with the server.
 
 import { comments, currentUserId, likes, posts, users } from './mockData'
+import { getNewPosts } from './newPosts'
 import type { CommentDetails, Post, PostDetails, User } from './types'
 
+export { addPost, MAX_POST_LENGTH, postLength } from './newPosts'
 export type { CommentDetails, PostDetails, User } from './types'
 
 export function getCurrentUser(): User {
@@ -15,13 +17,15 @@ export function getUser(id: User['id']): User | undefined {
 }
 
 export function getPost(id: Post['id']): PostDetails | undefined {
-  const post = posts.find((post) => post.id === id)
+  const post = allPosts().find((post) => post.id === id)
   return post && withDetails(post)
 }
 
 /** All posts, newest first. */
 export function getFeed(): PostDetails[] {
-  return posts.map(withDetails).sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+  return allPosts()
+    .map(withDetails)
+    .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
 }
 
 /** The posts of one user, newest first. */
@@ -35,6 +39,10 @@ export function getComments(postId: Post['id']): CommentDetails[] {
     .filter((comment) => comment.postId === postId)
     .map((comment) => ({ ...comment, author: getUser(comment.authorId)! }))
     .sort((a, b) => a.createdAt.localeCompare(b.createdAt))
+}
+
+function allPosts(): Post[] {
+  return [...posts, ...getNewPosts()]
 }
 
 function withDetails(post: Post): PostDetails {

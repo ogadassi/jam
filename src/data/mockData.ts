@@ -8,7 +8,7 @@ const DAY = 24 * HOUR
 const ago = (milliseconds: number) => new Date(startedAt - milliseconds).toISOString()
 
 // `npm run dev:empty` starts the app without posts.
-const isEmpty = import.meta.env.MODE === 'empty'
+export const isEmpty = import.meta.env.MODE === 'empty'
 
 export const currentUserId = 'u1'
 
