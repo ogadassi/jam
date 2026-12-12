@@ -6,7 +6,7 @@ Current stage: 1 (frontend with mock data, no server and no database).
 
 ## Run
 
-Requires Node.js 22.12 or newer.
+Requires Node.js 22.22 or newer.
 
 - `npm install`: once, after downloading the project
 - `npm run dev`: start the app, then open the address it prints

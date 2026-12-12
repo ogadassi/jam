@@ -1,0 +1,64 @@
+:root {
+  color-scheme: light;
+  --paper: #eef1f1;
+  --field: #ffffff;
+  --ink: #2a1fd0;
+  --block: #2a1fd0;
+  --on-block: #eef1f1;
+
+  --font-display: Karantina, sans-serif;
+  --font-text: 'Assistant Variable', Assistant, sans-serif;
+
+  --page-width: 980px;
+  --page-margin: 24px;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --paper: #0e0a3a;
+  --field: #17124f;
+  --ink: #cdd3ff;
+  --block: #3a2ff0;
+  --on-block: #ffffff;
+}
+
+@media (max-width: 720px) {
+  :root {
+    --page-margin: 18px;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1.25rem/1.5 var(--font-text);
+  overflow-wrap: anywhere;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}

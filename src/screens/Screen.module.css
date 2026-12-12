@@ -1,0 +1,10 @@
+.title {
+  font: 700 4rem/0.9 var(--font-display);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  font-weight: 600;
+}
