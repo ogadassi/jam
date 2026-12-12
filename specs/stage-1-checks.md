@@ -25,7 +25,7 @@ All 22 acceptance criteria of `specs/stage-1.md` passed. Criterion 8 has an open
 | 12 | All screens run right to left, and mixed text is in the correct order | Passed | Read the mixed-language post, and the post that starts with an English word |
 | 13 | A valid post is shown first in the Feed, and is still there after a refresh | Passed | Published, then reloaded |
 | 14 | An empty post, or one with only spaces, is not created, and a message is shown | Passed | The same message in both cases, and no new post |
-| 15 | 500 characters are accepted. 501 are not, a message is shown, and the text stays | Passed | The message showed 501, and all 501 characters stayed in the field |
+| 15 | 500 characters are accepted. 501 are not, a message is shown, and the text stays | Passed | A post of 500 characters was published. With 501, the message showed the number, no post was created, and all 501 characters stayed in the field |
 | 16 | A like raises the number by one, and a second press lowers it. The state is the same everywhere | Passed | 4 to 5, back to 4, then 5 on the Feed, the post and the profile, and after a reload |
 | 17 | The app starts in the device's mode. The button switches it, and the choice is kept | Passed | Started light and dark with the device. After switching to light on a dark device, it stayed light after a reload |
 | 18 | Text has a contrast ratio of at least 4.5 to 1 in both modes | Passed | The lowest is 8.38 in light mode and 7.38 in dark mode |
@@ -51,7 +51,7 @@ Until the display font has loaded, the browser shows the large logo of the Feed 
 | The screens are readable at the width of a computer and of a phone | Passed, criteria 8 and 9 |
 | A long name, a long post and an empty state are shown properly | Passed, criteria 9 and 10 |
 | `CLAUDE.md` contains the work cycle | Passed |
-| Every feature and fix was built in its own branch, reviewed by the subagent and merged | Passed for all 6 feature branches. The README, the line endings and the specs came before the reviewer existed, so they were not reviewed by it |
+| Every feature and fix was built in its own branch, reviewed by the subagent and merged | Passed for all 6 feature branches. The README and the line endings were committed directly to `main`, and the specs were added together with the reviewer, so it did not review them |
 | The repository on GitHub is up to date | Passed |
 | `node_modules` is not in the repository | Passed |
 | A new clone runs with the steps in `CLAUDE.md` | Passed |
