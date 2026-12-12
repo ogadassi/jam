@@ -5,7 +5,7 @@
 - **How:** a new clone from GitHub, run only with the steps in `CLAUDE.md`, on Windows 11 with Node 24.20. The checks ran in the Chromium browser of the Claude desktop app, starting from the original mock data.
 - **Who:** the coding agent ran all the checks below. The project owner was asked to try each feature, and confirmed it, before its branch was merged.
 
-All 22 acceptance criteria of `specs/stage-1.md` passed. Criterion 8 has an open note.
+All 22 acceptance criteria of `specs/stage-1.md` passed. Criterion 8 passed fully only after a fix, described in its note.
 
 ## Acceptance criteria
 
@@ -18,7 +18,7 @@ All 22 acceptance criteria of `specs/stage-1.md` passed. Criterion 8 has an open
 | 5 | The back button returns to the previous screen | Passed | Feed, post, profile, then back twice to the Feed |
 | 6 | Refreshing a post or a profile shows the same screen | Passed | Reloaded `/posts/p3` and `/users/u5` |
 | 7 | An unknown address, post or user shows the "not found" screen | Passed | `/abc`, `/posts/none` and `/users/none` |
-| 8 | There is no horizontal scrolling at 320, 390, 768 and 1280 pixels | Passed, with a note | 20 addresses at each width: the Feed, all 10 posts, all 8 profiles and "not found". See the note below |
+| 8 | There is no horizontal scrolling at 320, 390, 768 and 1280 pixels | Passed after a fix | 20 addresses at each width: the Feed, all 10 posts, all 8 profiles and "not found". See the note below |
 | 9 | Long names, the 500-character post and the long address are fully readable | Passed | At 320 pixels they wrap, and nothing goes outside the screen |
 | 10 | Every empty state shows its message | Passed | The Feed with `npm run dev:empty`, the profile of תמר גל, and a post without comments |
 | 11 | A user without a photo is shown with the first letters of their name | Passed | מאיה אלון is shown as מא |
@@ -36,7 +36,9 @@ All 22 acceptance criteria of `specs/stage-1.md` passed. Criterion 8 has an open
 
 ### Note on criterion 8
 
-Until the display font has loaded, the browser shows the large logo of the Feed in a wider font. For that moment the Feed can scroll sideways at widths below about 1000 pixels. It stops when the font arrives.
+The first check found that the Feed could scroll sideways at widths below about 1000 pixels until the display font had loaded, because the large logo was shown in a wider font. This was fixed in the branch `fix/logo-before-font` on 13 December 2026.
+
+It was checked again after the fix, with the display font and with the wider font in its place: the Feed, a post, the profile with the long name and "not found", at 11 widths from 320 to 1920 pixels. There was no horizontal scrolling.
 
 ## Course checklist
 
@@ -51,7 +53,7 @@ Until the display font has loaded, the browser shows the large logo of the Feed 
 | The screens are readable at the width of a computer and of a phone | Passed, criteria 8 and 9 |
 | A long name, a long post and an empty state are shown properly | Passed, criteria 9 and 10 |
 | `CLAUDE.md` contains the work cycle | Passed |
-| Every feature and fix was built in its own branch, reviewed by the subagent and merged | Passed for all 6 feature branches. The README and the line endings were committed directly to `main`, and the specs were added together with the reviewer, so it did not review them |
+| Every feature and fix was built in its own branch, reviewed by the subagent and merged | Passed for the 6 feature branches and the fix. The README and the line endings were committed directly to `main`, and the specs were added together with the reviewer, so it did not review them |
 | The repository on GitHub is up to date | Passed |
 | `node_modules` is not in the repository | Passed |
 | A new clone runs with the steps in `CLAUDE.md` | Passed |
