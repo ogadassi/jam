@@ -1,6 +1,7 @@
 import { Link } from 'react-router'
 import type { PostDetails } from '../data'
 import { formatTime } from '../formatTime'
+import { textDirection } from '../textDirection'
 import { Avatar } from './Avatar'
 import styles from './PostItem.module.css'
 
@@ -14,7 +15,7 @@ export function PostItem({ post }: { post: PostDetails }) {
         <h2 className={styles.name}>
           <Link to={`/users/${author.id}`} className={styles.author}>
             <Avatar user={author} />
-            <span>{author.name}</span>
+            <span className={styles.authorName}>{author.name}</span>
           </Link>
         </h2>
         <p className={styles.details}>
@@ -24,7 +25,7 @@ export function PostItem({ post }: { post: PostDetails }) {
         </p>
       </div>
       <div>
-        <p className={styles.content} dir="auto">
+        <p className={styles.content} dir={textDirection(post.content)}>
           <Link to={address}>{post.content}</Link>
         </p>
         <div className={styles.counts}>

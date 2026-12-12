@@ -32,7 +32,7 @@
   text-decoration: none;
 }
 
-.author:hover span,
+.author:hover .authorName,
 .content a:hover,
 .counts a:hover {
   text-decoration: underline;
