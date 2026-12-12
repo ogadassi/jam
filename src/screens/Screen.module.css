@@ -2,6 +2,11 @@
   font: 700 4rem/0.9 var(--font-display);
 }
 
+.sectionTitle {
+  margin-block-end: 12px;
+  font: 700 3rem/0.9 var(--font-display);
+}
+
 .link {
   display: inline-flex;
   align-items: center;

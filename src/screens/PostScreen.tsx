@@ -20,7 +20,7 @@ export function PostScreen() {
       <h1 className={screenStyles.hidden}>פוסט של {post.author.name}</h1>
       <PostItem post={post} linksToPost={false} />
       <section className={styles.comments}>
-        <h2 className={styles.title}>תגובות</h2>
+        <h2 className={screenStyles.sectionTitle}>תגובות</h2>
         {comments.length === 0 ? (
           <p>אין תגובות עדיין.</p>
         ) : (

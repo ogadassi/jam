@@ -3,11 +3,6 @@
   padding-inline-start: calc(var(--author-width) + var(--author-gap));
 }
 
-.title {
-  margin-block-end: 12px;
-  font: 700 3rem/0.9 var(--font-display);
-}
-
 .list {
   margin: 0;
   padding: 0;

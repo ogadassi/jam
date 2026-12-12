@@ -6,6 +6,7 @@
   grid-template-columns: var(--author-width) minmax(0, 1fr);
   gap: 20px var(--author-gap);
   align-items: end;
+  margin-block-end: 40px;
 }
 
 .name {
@@ -21,11 +22,6 @@
   font-size: 1.5rem;
   font-weight: 600;
   line-height: 1.42;
-}
-
-.count {
-  margin-block: 40px 12px;
-  font: 700 3rem/0.9 var(--font-display);
 }
 
 @media (max-width: 720px) {
