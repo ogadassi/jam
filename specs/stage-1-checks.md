@@ -3,7 +3,7 @@
 - **Date:** 12 December 2026
 - **Version:** commit `c2d778f` on `main`
 - **How:** a new clone from GitHub, run only with the steps in `CLAUDE.md`, on Windows 11 with Node 24.20. The checks ran in the Chromium browser of the Claude desktop app, starting from the original mock data.
-- **Who:** the coding agent ran all the checks below. I also tried every feature myself before its branch was merged.
+- **Who:** the coding agent ran all the checks below. The project owner was asked to try each feature, and confirmed it, before its branch was merged.
 
 All 22 acceptance criteria of `specs/stage-1.md` passed. Criterion 8 has an open note.
 
@@ -51,7 +51,7 @@ Until the display font has loaded, the browser shows the large logo of the Feed 
 | The screens are readable at the width of a computer and of a phone | Passed, criteria 8 and 9 |
 | A long name, a long post and an empty state are shown properly | Passed, criteria 9 and 10 |
 | `CLAUDE.md` contains the work cycle | Passed |
-| Every feature and fix was built in its own branch, reviewed by the subagent and merged | Passed. The first two commits, the README and the line endings, were made on `main` before the work cycle existed |
+| Every feature and fix was built in its own branch, reviewed by the subagent and merged | Passed for all 6 feature branches. The README, the line endings and the specs came before the reviewer existed, so they were not reviewed by it |
 | The repository on GitHub is up to date | Passed |
 | `node_modules` is not in the repository | Passed |
 | A new clone runs with the steps in `CLAUDE.md` | Passed |
