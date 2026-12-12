@@ -85,6 +85,11 @@ In this order:
 1. The form for a new post.
 2. All posts, newest first.
 
+The form has a field with the label פוסט חדש and the button פרסום. A post that cannot be published shows one of these messages next to the field:
+
+- Empty, or only spaces: אי אפשר לפרסם פוסט ריק.
+- More than 500 characters, with the real count: הפוסט ארוך מדי: 501 תווים, והמקסימום הוא 500.
+
 Each post shows the author's photo and name, what they play and their city, the time, the full text, the number of likes and the number of comments.
 
 Empty state: עדיין אין כאן פוסטים. אפשר להיות הראשונים.
