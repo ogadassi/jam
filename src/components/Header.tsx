@@ -19,7 +19,9 @@ export function Header() {
           <NavLink to="/" end>
             פיד
           </NavLink>
-          <NavLink to={`/users/${getCurrentUser().id}`}>הפרופיל שלי</NavLink>
+          <NavLink to={`/users/${getCurrentUser().id}`} end>
+            הפרופיל שלי
+          </NavLink>
         </nav>
         <ThemeButton />
       </div>
