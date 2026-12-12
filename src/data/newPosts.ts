@@ -29,7 +29,7 @@ export function addPost(content: string): void {
   if (!isEmpty) writeStored(STORAGE_KEY, JSON.stringify(newPosts))
 }
 
-/** The length as a person counts it, so that an emoji such as 🎸 is one character. */
+/** Counts code points, so that a simple emoji such as 🎸 is one character and not two. */
 export function postLength(content: string): number {
   return [...content].length
 }
