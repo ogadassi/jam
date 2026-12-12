@@ -1,0 +1,65 @@
+import { useRef, useState, type FormEvent } from 'react'
+import { addPost, MAX_POST_LENGTH, postLength } from '../data'
+import { textDirection } from '../textDirection'
+import styles from './PostForm.module.css'
+
+export function PostForm({ onPublish }: { onPublish: () => void }) {
+  const [text, setText] = useState('')
+  const [error, setError] = useState('')
+  const field = useRef<HTMLTextAreaElement>(null)
+
+  function publish(event: FormEvent) {
+    event.preventDefault()
+    const content = text.trim()
+    const problem = findProblem(content)
+
+    if (problem) {
+      setError(problem)
+      field.current?.focus()
+      return
+    }
+
+    addPost(content)
+    setText('')
+    onPublish()
+  }
+
+  return (
+    <form className={styles.form} onSubmit={publish}>
+      <label className={styles.label} htmlFor="new-post">
+        פוסט חדש
+      </label>
+      <div>
+        <textarea
+          id="new-post"
+          ref={field}
+          className={styles.field}
+          rows={3}
+          dir={textDirection(text)}
+          value={text}
+          onChange={(event) => {
+            setText(event.target.value)
+            setError('')
+          }}
+          aria-invalid={error !== ''}
+          aria-describedby={error ? 'new-post-error' : undefined}
+        />
+        {error && (
+          <p id="new-post-error" className={styles.error} role="alert">
+            {error}
+          </p>
+        )}
+        <button className={styles.button}>פרסום</button>
+      </div>
+    </form>
+  )
+}
+
+function findProblem(content: string): string | null {
+  const length = postLength(content)
+  if (length === 0) return 'אי אפשר לפרסם פוסט ריק.'
+  if (length > MAX_POST_LENGTH) {
+    return `הפוסט ארוך מדי: ${length} תווים, והמקסימום הוא ${MAX_POST_LENGTH}.`
+  }
+  return null
+}

@@ -1,6 +1,15 @@
+import { useState } from 'react'
+import { PostForm } from '../components/PostForm'
 import { PostList } from '../components/PostList'
 import { getFeed } from '../data'
 
 export function FeedScreen() {
-  return <PostList posts={getFeed()} emptyMessage="עדיין אין כאן פוסטים. אפשר להיות הראשונים." />
+  const [posts, setPosts] = useState(getFeed)
+
+  return (
+    <>
+      <PostForm onPublish={() => setPosts(getFeed())} />
+      <PostList posts={posts} emptyMessage="עדיין אין כאן פוסטים. אפשר להיות הראשונים." />
+    </>
+  )
 }
