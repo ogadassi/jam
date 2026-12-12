@@ -14,7 +14,7 @@ type Props = {
 export function PostItem({ post, linksToPost = true }: Props) {
   const { author } = post
   const address = `/posts/${post.id}`
-  const comments = (
+  const commentCount = (
     <>
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <path d="M4 5h16v11H11l-5 4v-4H4z" />
@@ -51,10 +51,10 @@ export function PostItem({ post, linksToPost = true }: Props) {
           </span>
           {linksToPost ? (
             <Link to={address} className={styles.count}>
-              {comments}
+              {commentCount}
             </Link>
           ) : (
-            <span className={styles.count}>{comments}</span>
+            <span className={styles.count}>{commentCount}</span>
           )}
         </div>
       </div>

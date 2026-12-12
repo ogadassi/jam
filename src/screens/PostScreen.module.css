@@ -1,6 +1,6 @@
 /* Lined up with the text of the post, beside the author's details. */
 .comments {
-  padding-inline-start: 332px;
+  padding-inline-start: calc(var(--author-width) + var(--author-gap));
 }
 
 .title {

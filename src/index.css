@@ -11,6 +11,8 @@
 
   --page-width: 980px;
   --page-margin: 24px;
+  --author-width: 300px;
+  --author-gap: 32px;
 }
 
 :root[data-theme='dark'] {
