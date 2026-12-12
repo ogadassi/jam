@@ -108,6 +108,6 @@ These are the technologies that the course recommends. A SQL database also fits 
 The look is a gig poster printed in one ink. The light mode is blue ink on cool white paper. The dark mode is pale ink on midnight blue.
 
 - The app starts in the device's mode. A button in the header switches it, and the browser remembers the choice.
-- Headlines and names use the Karantina typeface. All other text uses Assistant.
+- Headlines, names, the first letters that replace a missing photo, the links in the header, the label and button of the post form, and the empty message of a list of posts use the Karantina typeface. All other text uses Assistant.
 - Text has a contrast ratio of at least 4.5 to 1 in both modes.
 - Every action works with the keyboard, and the focused element is visible.

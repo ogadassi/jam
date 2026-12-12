@@ -6,7 +6,7 @@ This is the final project of the 10x Developer course. It is built in five stage
 
 | Stage | What is built | Status |
 | --- | --- | --- |
-| 1 | Specs and frontend with mock data | In progress |
+| 1 | Specs and frontend with mock data | Done |
 | 2 | Backend and database | Not started |
 | 3 | Authentication and permissions | Not started |
 | 4 | Real time with WebSockets | Not started |
