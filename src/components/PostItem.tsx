@@ -5,9 +5,23 @@ import { textDirection } from '../textDirection'
 import { Avatar } from './Avatar'
 import styles from './PostItem.module.css'
 
-export function PostItem({ post }: { post: PostDetails }) {
+type Props = {
+  post: PostDetails
+  /** Off on the post's own screen, where a link to the post leads nowhere. */
+  linksToPost?: boolean
+}
+
+export function PostItem({ post, linksToPost = true }: Props) {
   const { author } = post
   const address = `/posts/${post.id}`
+  const comments = (
+    <>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 5h16v11H11l-5 4v-4H4z" />
+      </svg>
+      {post.commentCount === 1 ? 'תגובה אחת' : `${post.commentCount} תגובות`}
+    </>
+  )
 
   return (
     <article className={styles.post}>
@@ -26,7 +40,7 @@ export function PostItem({ post }: { post: PostDetails }) {
       </div>
       <div>
         <p className={styles.content} dir={textDirection(post.content)}>
-          <Link to={address}>{post.content}</Link>
+          {linksToPost ? <Link to={address}>{post.content}</Link> : post.content}
         </p>
         <div className={styles.counts}>
           <span className={styles.count}>
@@ -35,12 +49,13 @@ export function PostItem({ post }: { post: PostDetails }) {
             </svg>
             {post.likeCount === 1 ? 'לייק אחד' : `${post.likeCount} לייקים`}
           </span>
-          <Link to={address} className={styles.count}>
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M4 5h16v11H11l-5 4v-4H4z" />
-            </svg>
-            {post.commentCount === 1 ? 'תגובה אחת' : `${post.commentCount} תגובות`}
-          </Link>
+          {linksToPost ? (
+            <Link to={address} className={styles.count}>
+              {comments}
+            </Link>
+          ) : (
+            <span className={styles.count}>{comments}</span>
+          )}
         </div>
       </div>
     </article>

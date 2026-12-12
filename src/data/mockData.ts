@@ -149,9 +149,10 @@ const allPosts: Post[] = [
     createdAt: ago(9 * DAY),
   },
   {
+    // Edge case: starts with an English word and continues in Hebrew.
     id: 'p10',
     authorId: 'u5',
-    content: 'מישהי יודעת איפה מתקנים מגבר מנורות בירושלים? הוא מזמזם חזק יותר ממני.',
+    content: 'Fender Twin ישן, מזמזם חזק יותר ממני. מישהי יודעת איפה מתקנים מגבר מנורות בירושלים?',
     createdAt: ago(16 * DAY),
   },
 ]

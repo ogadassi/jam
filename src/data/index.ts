@@ -2,9 +2,9 @@
 // Stage 2 replaces what is behind these functions with the server.
 
 import { comments, currentUserId, likes, posts, users } from './mockData'
-import type { Post, PostDetails, User } from './types'
+import type { CommentDetails, Post, PostDetails, User } from './types'
 
-export type { Comment, Like, Post, PostDetails, User } from './types'
+export type { CommentDetails, PostDetails, User } from './types'
 
 export function getCurrentUser(): User {
   return getUser(currentUserId)!
@@ -14,13 +14,22 @@ export function getUser(id: User['id']): User | undefined {
   return users.find((user) => user.id === id)
 }
 
-export function getPost(id: Post['id']): Post | undefined {
-  return posts.find((post) => post.id === id)
+export function getPost(id: Post['id']): PostDetails | undefined {
+  const post = posts.find((post) => post.id === id)
+  return post && withDetails(post)
 }
 
 /** All posts, newest first. */
 export function getFeed(): PostDetails[] {
   return posts.map(withDetails).sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+}
+
+/** The comments on a post, oldest first. */
+export function getComments(postId: Post['id']): CommentDetails[] {
+  return comments
+    .filter((comment) => comment.postId === postId)
+    .map((comment) => ({ ...comment, author: getUser(comment.authorId)! }))
+    .sort((a, b) => a.createdAt.localeCompare(b.createdAt))
 }
 
 function withDetails(post: Post): PostDetails {

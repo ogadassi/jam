@@ -1,12 +1,38 @@
-import { useParams } from 'react-router'
-import { getPost } from '../data'
+import { Link, useParams } from 'react-router'
+import { CommentItem } from '../components/CommentItem'
+import { PostItem } from '../components/PostItem'
+import { getComments, getPost } from '../data'
 import { NotFoundScreen } from './NotFoundScreen'
-import styles from './Screen.module.css'
+import styles from './PostScreen.module.css'
+import screenStyles from './Screen.module.css'
 
-// Placeholder. The post is built in feature/post-screen.
 export function PostScreen() {
   const post = getPost(useParams().postId!)
   if (!post) return <NotFoundScreen />
 
-  return <h1 className={styles.title}>פוסט</h1>
+  const comments = getComments(post.id)
+
+  return (
+    <>
+      <Link to="/" className={screenStyles.link}>
+        חזרה לפיד
+      </Link>
+      <h1 className={screenStyles.hidden}>פוסט של {post.author.name}</h1>
+      <PostItem post={post} linksToPost={false} />
+      <section className={styles.comments}>
+        <h2 className={styles.title}>תגובות</h2>
+        {comments.length === 0 ? (
+          <p>אין תגובות עדיין.</p>
+        ) : (
+          <ul className={styles.list}>
+            {comments.map((comment) => (
+              <li key={comment.id}>
+                <CommentItem comment={comment} />
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+    </>
+  )
 }
