@@ -18,7 +18,7 @@ export function PostScreen() {
         חזרה לפיד
       </Link>
       <h1 className={screenStyles.hidden}>פוסט של {post.author.name}</h1>
-      <PostItem post={post} linksToPost={false} />
+      <PostItem key={post.id} post={post} linksToPost={false} />
       <section className={styles.comments}>
         <h2 className={screenStyles.sectionTitle}>תגובות</h2>
         {comments.length === 0 ? (

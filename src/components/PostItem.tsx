@@ -3,6 +3,7 @@ import type { PostDetails } from '../data'
 import { formatTime } from '../formatTime'
 import { textDirection } from '../textDirection'
 import { Avatar } from './Avatar'
+import { LikeButton } from './LikeButton'
 import styles from './PostItem.module.css'
 
 type Props = {
@@ -43,12 +44,7 @@ export function PostItem({ post, linksToPost = true }: Props) {
           {linksToPost ? <Link to={address}>{post.content}</Link> : post.content}
         </p>
         <div className={styles.counts}>
-          <span className={styles.count}>
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M12 20.5 4.2 12.8a4.9 4.9 0 0 1 7-6.9l.8.9.8-.9a4.9 4.9 0 0 1 7 6.9z" />
-            </svg>
-            {post.likeCount === 1 ? 'לייק אחד' : `${post.likeCount} לייקים`}
-          </span>
+          <LikeButton post={post} />
           {linksToPost ? (
             <Link to={address} className={styles.count}>
               {commentCount}

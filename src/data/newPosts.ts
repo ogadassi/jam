@@ -1,6 +1,6 @@
 // The posts that the visitor wrote, kept in the browser until stage 2 saves them on the server.
 
-import { readStored, writeStored } from '../storage'
+import { readStoredList, writeStored } from '../storage'
 import { currentUserId, isEmpty } from './mockData'
 import type { Post } from './types'
 
@@ -37,12 +37,7 @@ export function postLength(content: string): number {
 // `npm run dev:empty` ignores saved posts, so that its Feed is always empty at the start.
 function readNewPosts(): Post[] {
   if (isEmpty) return []
-  try {
-    const stored: unknown = JSON.parse(readStored(STORAGE_KEY) ?? '[]')
-    return Array.isArray(stored) ? stored.filter(isNewPost) : []
-  } catch {
-    return []
-  }
+  return readStoredList(STORAGE_KEY)?.filter(isNewPost) ?? []
 }
 
 function isNewPost(value: unknown): value is Post {

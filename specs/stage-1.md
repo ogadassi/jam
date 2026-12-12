@@ -90,7 +90,7 @@ The form has a field with the label פוסט חדש and the button פרסום. A
 - Empty, or only spaces: אי אפשר לפרסם פוסט ריק.
 - More than 500 characters, with the real count: הפוסט ארוך מדי: 501 תווים, והמקסימום הוא 500.
 
-Each post shows the author's photo and name, what they play and their city, the time, the full text, the number of likes and the number of comments.
+Each post shows the author's photo and name, what they play and their city, the time, the full text, the number of likes and the number of comments. The number of likes is a button that likes the post, and a second press takes the like back. Its heart is filled when the current user likes the post. The button works the same way on every screen that shows the post.
 
 Empty state: עדיין אין כאן פוסטים. אפשר להיות הראשונים.
 
@@ -160,7 +160,7 @@ Shown for an unknown address, an unknown post and an unknown user. It shows הע
 - `createdAt` is a date and time in ISO 8601 format.
 - Less than a minute ago is shown as עכשיו. Up to 7 days is shown as relative time, for example לפני שעתיים. Anything older is shown as a date.
 - The mock dates are calculated from the moment the app starts, so that the Feed always looks recent.
-- The length of a post is counted after the spaces at its start and end are removed.
+- The length of a post is counted after the spaces at its start and end are removed. It is counted in Unicode code points, so a simple emoji is one character.
 
 ### Mock data
 
