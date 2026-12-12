@@ -18,10 +18,12 @@ export function readStoredList(key: string): unknown[] | null {
   }
 }
 
-export function writeStored(key: string, value: string): void {
+/** Returns false when the value was not saved. The change then stays in memory until the page is closed. */
+export function writeStored(key: string, value: string): boolean {
   try {
     localStorage.setItem(key, value)
+    return true
   } catch {
-    // The change stays in memory until the page is closed.
+    return false
   }
 }
