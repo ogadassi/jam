@@ -24,6 +24,11 @@ export function getFeed(): PostDetails[] {
   return posts.map(withDetails).sort((a, b) => b.createdAt.localeCompare(a.createdAt))
 }
 
+/** The posts of one user, newest first. */
+export function getPostsByUser(userId: User['id']): PostDetails[] {
+  return getFeed().filter((post) => post.authorId === userId)
+}
+
 /** The comments on a post, oldest first. */
 export function getComments(postId: Post['id']): CommentDetails[] {
   return comments

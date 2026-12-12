@@ -1,0 +1,37 @@
+/* The same columns as a post, so that the photo lines up with the authors below it. */
+.profile {
+  --avatar-size: var(--author-width);
+
+  display: grid;
+  grid-template-columns: var(--author-width) minmax(0, 1fr);
+  gap: 20px var(--author-gap);
+  align-items: end;
+  margin-block-end: 40px;
+}
+
+.name {
+  font: 700 6rem/0.84 var(--font-display);
+}
+
+.details {
+  margin-block-start: 16px;
+}
+
+.bio {
+  margin-block-start: 8px;
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.42;
+}
+
+@media (max-width: 720px) {
+  .profile {
+    --avatar-size: 128px;
+
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .name {
+    font-size: 4rem;
+  }
+}
