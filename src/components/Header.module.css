@@ -21,8 +21,16 @@
   pointer-events: none;
 }
 
+/* Until Karantina has loaded, the large logo is shown in a wider font that would make the page scroll sideways. */
 .title {
+  min-inline-size: 0;
+  overflow-x: clip;
   font: inherit;
+}
+
+/* Inside the logo, because the title cuts off what is beside it. */
+.title .logo:focus-visible {
+  outline-offset: -3px;
 }
 
 .logo {
