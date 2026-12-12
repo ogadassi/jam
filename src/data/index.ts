@@ -1,10 +1,12 @@
 // The only way for screens and components to get data.
 // Stage 2 replaces what is behind these functions with the server.
 
-import { comments, currentUserId, likes, posts, users } from './mockData'
+import { comments, currentUserId, posts, users } from './mockData'
+import { getLikes } from './myLikes'
 import { getNewPosts } from './newPosts'
 import type { CommentDetails, Post, PostDetails, User } from './types'
 
+export { setLiked } from './myLikes'
 export { addPost, MAX_POST_LENGTH, postLength } from './newPosts'
 export type { CommentDetails, PostDetails, User } from './types'
 
@@ -46,10 +48,12 @@ function allPosts(): Post[] {
 }
 
 function withDetails(post: Post): PostDetails {
+  const likes = getLikes().filter((like) => like.postId === post.id)
   return {
     ...post,
     author: getUser(post.authorId)!,
-    likeCount: likes.filter((like) => like.postId === post.id).length,
+    likeCount: likes.length,
+    likedByMe: likes.some((like) => like.userId === currentUserId),
     commentCount: comments.filter((comment) => comment.postId === post.id).length,
   }
 }

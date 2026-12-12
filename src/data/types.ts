@@ -37,6 +37,7 @@ export type Like = {
 export type PostDetails = Post & {
   author: User
   likeCount: number
+  likedByMe: boolean
   commentCount: number
 }
 

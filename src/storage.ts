@@ -8,6 +8,16 @@ export function readStored(key: string): string | null {
   }
 }
 
+/** A list that was saved as JSON, or null when it is missing or broken. Its items still have to be checked. */
+export function readStoredList(key: string): unknown[] | null {
+  try {
+    const stored: unknown = JSON.parse(readStored(key) ?? 'null')
+    return Array.isArray(stored) ? stored : null
+  } catch {
+    return null
+  }
+}
+
 export function writeStored(key: string, value: string): void {
   try {
     localStorage.setItem(key, value)
