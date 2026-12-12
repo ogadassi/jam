@@ -95,7 +95,7 @@ In this order:
 
 1. A link back to the Feed.
 2. The post, with the same details as in the Feed.
-3. The comments, oldest first. Each comment shows the author's photo and name, the time and the text.
+3. The heading תגובות, and the comments, oldest first. Each comment shows the author's photo and name, the time and the text.
 
 Empty state: אין תגובות עדיין.
 
