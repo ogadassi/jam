@@ -1,0 +1,21 @@
+/* Lined up with the text of the post, beside the author's details. */
+.comments {
+  padding-inline-start: calc(var(--author-width) + var(--author-gap));
+}
+
+.title {
+  margin-block-end: 12px;
+  font: 700 3rem/0.9 var(--font-display);
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (max-width: 720px) {
+  .comments {
+    padding-inline-start: 0;
+  }
+}

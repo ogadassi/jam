@@ -39,3 +39,6 @@ export type PostDetails = Post & {
   likeCount: number
   commentCount: number
 }
+
+/** A comment with its author. */
+export type CommentDetails = Comment & { author: User }
