@@ -169,6 +169,7 @@ Shown for an unknown address, an unknown post and an unknown user. It shows הע
 | A post of exactly 500 characters | Longest allowed text |
 | A post with a long address that has no spaces | Must not cause horizontal scrolling |
 | A post with Hebrew, English and numbers | Direction of mixed text |
+| A post that starts with an English word and continues in Hebrew | Must stay right to left |
 | A post with line breaks | Line breaks are kept |
 | A post without comments | Empty state of the post |
 | A post without likes | Shows 0 |
