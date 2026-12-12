@@ -1,0 +1,19 @@
+.avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: 84px;
+  block-size: 84px;
+  background: var(--block);
+  color: var(--on-block);
+  font: 700 3.5rem/1 var(--font-display);
+  object-fit: cover;
+}
+
+@media (max-width: 720px) {
+  .avatar {
+    inline-size: 64px;
+    block-size: 64px;
+    font-size: 2.75rem;
+  }
+}

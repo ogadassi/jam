@@ -32,3 +32,10 @@ export type Like = {
   /** ISO 8601 */
   createdAt: string
 }
+
+/** A post with everything that a screen shows about it. */
+export type PostDetails = Post & {
+  author: User
+  likeCount: number
+  commentCount: number
+}
