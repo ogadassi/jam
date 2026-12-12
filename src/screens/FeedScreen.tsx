@@ -1,4 +1,6 @@
-// Placeholder. The Feed is built in feature/feed-screen.
+import { PostList } from '../components/PostList'
+import { getFeed } from '../data'
+
 export function FeedScreen() {
-  return <p>הפיד ייבנה כאן.</p>
+  return <PostList posts={getFeed()} emptyMessage="עדיין אין כאן פוסטים. אפשר להיות הראשונים." />
 }
