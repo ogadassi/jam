@@ -1,0 +1,95 @@
+.header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 12px var(--page-margin);
+  background: var(--block);
+  color: var(--on-block);
+}
+
+/* The edge of the ink block fades out in printed dots. */
+.header::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 100%;
+  block-size: 36px;
+  background: radial-gradient(circle, var(--block) 0 4.6px, transparent 5px) 0 0 / 12px 12px;
+  mask: linear-gradient(#000, transparent);
+  pointer-events: none;
+}
+
+.title {
+  font: inherit;
+}
+
+.logo {
+  font: 700 4rem/0.8 var(--font-display);
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.tools {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.nav {
+  display: flex;
+  gap: 24px;
+  font: 400 2rem/1 var(--font-display);
+}
+
+.nav a {
+  display: flex;
+  align-items: center;
+  min-block-size: 44px;
+  border-block: 5px solid transparent;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.nav a[aria-current='page'] {
+  border-block-end-color: currentColor;
+}
+
+.large {
+  align-items: flex-start;
+  padding-block: 20px 0;
+}
+
+.large .logo {
+  display: block;
+  padding-block-end: 0.1em;
+  font-size: clamp(9.5rem, 34vw, 22rem);
+  line-height: 0.72;
+}
+
+@media (max-width: 720px) {
+  .header {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: 8px;
+    padding-block: 8px 16px;
+  }
+
+  .tools {
+    justify-content: space-between;
+  }
+
+  .logo {
+    align-self: flex-start;
+  }
+
+  .large {
+    gap: 18px;
+    padding-block-end: 0;
+  }
+
+  .large .logo {
+    font-size: 66vw;
+  }
+}

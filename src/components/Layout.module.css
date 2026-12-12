@@ -1,0 +1,5 @@
+.main {
+  max-inline-size: calc(var(--page-width) + 2 * var(--page-margin));
+  margin-inline: auto;
+  padding: 76px var(--page-margin) 80px;
+}
