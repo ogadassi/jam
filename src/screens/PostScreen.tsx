@@ -1,7 +1,8 @@
-import { Link, useParams } from 'react-router'
+import { useParams } from 'react-router'
 import { CommentItem } from '../components/CommentItem'
 import { PostItem } from '../components/PostItem'
 import { getComments, getPost } from '../data'
+import { BackLink } from './BackLink'
 import { NotFoundScreen } from './NotFoundScreen'
 import styles from './PostScreen.module.css'
 import screenStyles from './Screen.module.css'
@@ -14,17 +15,15 @@ export function PostScreen() {
 
   return (
     <>
-      <Link to="/" className={screenStyles.link}>
-        חזרה לפיד
-      </Link>
+      <BackLink />
       <h1 className={screenStyles.hidden}>פוסט של {post.author.name}</h1>
       <PostItem key={post.id} post={post} linksToPost={false} />
       <section className={styles.comments}>
-        <h2 className={screenStyles.sectionTitle}>תגובות</h2>
+        <h2 className={styles.title}>תגובות</h2>
         {comments.length === 0 ? (
-          <p>אין תגובות עדיין.</p>
+          <p className={styles.empty}>אין תגובות עדיין.</p>
         ) : (
-          <ul className={styles.list}>
+          <ul>
             {comments.map((comment) => (
               <li key={comment.id}>
                 <CommentItem comment={comment} />

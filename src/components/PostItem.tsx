@@ -26,33 +26,33 @@ export function PostItem({ post, linksToPost = true }: Props) {
 
   return (
     <article className={styles.post}>
-      <div>
-        <h2 className={styles.name}>
-          <Link to={`/users/${author.id}`} className={styles.author}>
-            <Avatar user={author} />
-            <span className={styles.authorName}>{author.name}</span>
+      <h2>
+        <Link to={`/users/${author.id}`} className={styles.author}>
+          <Avatar user={author} />
+          <span className={styles.authorName}>{author.name}</span>
+        </Link>
+      </h2>
+      <p className={styles.details}>
+        {author.instrument}, {author.city}{' '}
+        <time className={styles.time} dateTime={post.createdAt}>
+          {formatTime(post.createdAt)}
+        </time>
+      </p>
+      <p
+        className={linksToPost ? styles.content : `${styles.content} ${styles.large}`}
+        dir={textDirection(post.content)}
+      >
+        {linksToPost ? <Link to={address}>{post.content}</Link> : post.content}
+      </p>
+      <div className={styles.counts}>
+        <LikeButton post={post} />
+        {linksToPost ? (
+          <Link to={address} className={styles.count}>
+            {commentCount}
           </Link>
-        </h2>
-        <p className={styles.details}>
-          {author.instrument}, {author.city}
-          <br />
-          <time dateTime={post.createdAt}>{formatTime(post.createdAt)}</time>
-        </p>
-      </div>
-      <div>
-        <p className={styles.content} dir={textDirection(post.content)}>
-          {linksToPost ? <Link to={address}>{post.content}</Link> : post.content}
-        </p>
-        <div className={styles.counts}>
-          <LikeButton post={post} />
-          {linksToPost ? (
-            <Link to={address} className={styles.count}>
-              {commentCount}
-            </Link>
-          ) : (
-            <span className={styles.count}>{commentCount}</span>
-          )}
-        </div>
+        ) : (
+          <span className={styles.count}>{commentCount}</span>
+        )}
       </div>
     </article>
   )

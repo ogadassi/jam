@@ -1,16 +1,14 @@
-/* Lined up with the text of the post, beside the author's details. */
 .comments {
-  padding-inline-start: calc(var(--author-width) + var(--author-gap));
+  composes: solid from '../components/Panel.module.css';
 }
 
-.list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
+.title {
+  padding: 16px 16px 8px;
+  font-size: 1.125rem;
+  font-weight: 700;
 }
 
-@media (max-width: 720px) {
-  .comments {
-    padding-inline-start: 0;
-  }
+.empty {
+  padding: 4px 16px 18px;
+  color: var(--ink-soft);
 }

@@ -1,0 +1,43 @@
+/*
+ * The two surfaces that hold content. Other styles use them with `composes`.
+ * `:where` lets those styles override them, in whatever order the files are loaded.
+ */
+
+:where(.glass) {
+  position: relative;
+  border: 1px solid var(--edge);
+  border-radius: var(--radius);
+  background: var(--glass);
+  box-shadow: var(--shadow);
+  -webkit-backdrop-filter: blur(18px) saturate(1.6);
+  backdrop-filter: blur(18px) saturate(1.6);
+}
+
+/* Light on the rim of the glass, brightest at the top corner. The mask leaves only the rim. */
+:where(.glass)::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(150deg, var(--rim), transparent 45% 72%, var(--rim-soft));
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+
+:where(.solid) {
+  border: 1px solid var(--edge);
+  border-radius: var(--radius);
+  background: linear-gradient(var(--solid), var(--solid-deep));
+  box-shadow: var(--shadow);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :where(.glass) {
+    background: var(--solid);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}

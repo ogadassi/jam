@@ -10,7 +10,7 @@ export function CommentItem({ comment }: { comment: CommentDetails }) {
 
   return (
     <article className={styles.comment}>
-      <h3 className={styles.name}>
+      <h3>
         <Link to={`/users/${author.id}`} className={styles.author}>
           <Avatar user={author} />
           <span className={styles.authorName}>{author.name}</span>

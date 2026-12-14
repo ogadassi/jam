@@ -1,18 +1,28 @@
 .button {
-  display: grid;
-  place-items: center;
-  inline-size: 44px;
-  block-size: 44px;
-  padding: 0;
-  border: 0;
-  background: none;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-block-size: 48px;
+  padding-inline: 14px;
+  border-radius: 14px;
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+  font-weight: 500;
 }
 
-.button svg {
-  inline-size: 26px;
-  block-size: 26px;
-  fill: currentColor;
-  stroke: currentColor;
-  stroke-width: 2.5;
-  stroke-linecap: round;
+.button:hover {
+  background: var(--hover);
+}
+
+/* Only the icon. The button keeps its label for screen readers. */
+@media (max-width: 1139px) {
+  .button {
+    justify-content: center;
+    inline-size: 48px;
+    padding: 0;
+  }
+
+  .label {
+    display: none;
+  }
 }

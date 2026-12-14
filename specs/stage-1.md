@@ -2,7 +2,7 @@
 
 ## Goal
 
-A visitor moves between the Feed, a post and a profile in the browser, on a computer or a phone. The data is mock data. The visitor can also write a post and like posts, and the browser keeps those changes.
+A visitor moves between the Feed, a post and a profile in the browser, on a computer, a tablet or a phone. The data is mock data. The visitor can also write a post and like posts, and the browser keeps those changes.
 
 ## In scope
 
@@ -10,6 +10,7 @@ A visitor moves between the Feed, a post and a profile in the browser, on a comp
 - A screen for an address that does not exist.
 - Navigation, with a separate address for each screen.
 - Light and dark mode.
+- A list of the musicians, with links to their profiles.
 - Bonus: writing a post, and liking a post.
 
 ## Out of scope
@@ -37,7 +38,7 @@ flowchart TD
 
     Feed -- "post text or comment count" --> Post
     Feed -- "author name or photo" --> Profile
-    Feed -- "my profile" --> Profile
+    Feed -- "my profile or list of musicians" --> Profile
     Post -- "author or commenter" --> Profile
     Post -- "back to Feed" --> Feed
     Profile -- "post text or comment count" --> Post
@@ -74,9 +75,24 @@ flowchart TD
     classDef later stroke-dasharray: 5 5
 ```
 
-### Header, on every screen
+### Layout
 
-In this order: the logo ג׳אם (a link to the Feed), a link to the Feed (פיד), a link to the current user's profile (הפרופיל שלי), and the light and dark mode button. The link of the current screen is marked. On the Feed the logo is very large, like the title of a poster. On the other screens it is small.
+| Width | Layout |
+| --- | --- |
+| Computer, 1140 pixels or more | Three columns: the menu on the right, the screen in the middle (up to 600 pixels wide), and the list of musicians on the left. The menu and the list stay in place when the page scrolls. |
+| Tablet, 720 to 1139 pixels | Two columns: a narrow menu that shows only icons, and the screen. The list of musicians is not shown. |
+| Phone, less than 720 pixels | One column. The logo and the mode button are in a bar at the top. The links to the Feed and to my profile are in a bar at the bottom. Both bars stay in place when the page scrolls. The list of musicians is not shown. |
+
+- Every button and navigation link is at least 44 pixels high.
+- There is no horizontal scrolling at a width of 320 pixels or more.
+
+### Menu, on every screen
+
+In this order: the logo ג׳אם (a link to the Feed), a link to the Feed (פיד), a link to the current user's profile (הפרופיל שלי), and the light and dark mode button. Each link has an icon. The link of the current screen is marked.
+
+### List of musicians, on every screen of a computer
+
+The heading מוזיקאים בג׳אם, and all the users except the current user. Each one shows the photo, the name, what they play and their city, and is a link to the profile.
 
 ### Feed: `/`
 
@@ -91,6 +107,8 @@ The form has a field with the label פוסט חדש and the button פרסום. A
 - More than 500 characters, with the real count: הפוסט ארוך מדי: 501 תווים, והמקסימום הוא 500.
 
 Each post shows the author's photo and name, what they play and their city, the time, the full text, the number of likes and the number of comments. The number of likes is a button that likes the post, and a second press takes the like back. Its heart is filled when the current user likes the post. The button works the same way on every screen that shows the post.
+
+The author's photo, name and details are above the text.
 
 Empty state: עדיין אין כאן פוסטים. אפשר להיות הראשונים.
 
@@ -108,9 +126,10 @@ Empty state: אין תגובות עדיין.
 
 In this order:
 
-1. The photo, the name, what they play and their city, and the short description.
-2. The number of posts.
-3. The user's posts, newest first.
+1. A cover with the first word of the name in very large type. It is decoration: the edge of the cover may cut it off, and screen readers skip it.
+2. The photo, which overlaps the cover, the name, what they play and their city, and the short description.
+3. The number of posts.
+4. The user's posts, newest first.
 
 Empty state: עדיין אין פוסטים בפרופיל הזה.
 
@@ -119,13 +138,6 @@ A user without a photo is shown with the first letters of their name.
 ### Not found
 
 Shown for an unknown address, an unknown post and an unknown user. It shows העמוד לא נמצא and a link back to the Feed.
-
-### On a phone
-
-- One column. The author's details are above the text instead of beside it.
-- The links of the header are in a row above the logo.
-- Every button and navigation link is at least 44 pixels high.
-- There is no horizontal scrolling at a width of 320 pixels or more.
 
 ## User scenarios
 
@@ -168,7 +180,7 @@ Shown for an unknown address, an unknown post and an unknown user. It shows הע
 
 | Case | Why |
 | --- | --- |
-| A user with a name of at least 40 characters | Long names are shown in very large type |
+| A user with a name of at least 40 characters | Long names must wrap |
 | A user without a photo | The first letters are shown |
 | A user without posts | Empty state of the profile |
 | A post of exactly 500 characters | Longest allowed text |
@@ -195,7 +207,7 @@ Each check starts from the original mock data.
 | 5 | The browser's back button returns to the previous screen | Feed, post, profile, then back twice |
 | 6 | Refreshing a post or a profile shows the same screen | Press F5 on both screens |
 | 7 | An unknown address, post or user shows the "not found" screen | Open `/abc`, `/posts/none` and `/users/none` |
-| 8 | There is no horizontal scrolling at 320, 390, 768 and 1280 pixels | Set each width in DevTools and compare `scrollWidth` with `clientWidth` on every screen |
+| 8 | There is no horizontal scrolling at 320, 390, 768, 1280 and 1920 pixels | Set each width in DevTools and compare `scrollWidth` with `clientWidth` on every screen |
 | 9 | Long names, the 500-character post and the long address are fully readable | Open each one at 320 pixels |
 | 10 | Every empty state shows its message | Run `npm run dev:empty`; open a user without posts and a post without comments |
 | 11 | A user without a photo is shown with the first letters of their name | Open that user's profile |
@@ -210,5 +222,10 @@ Each check starts from the original mock data.
 | 20 | The Console shows no errors or warnings | Open every screen with the Console open |
 | 21 | No screen or component imports mock data directly | Search `src/` for imports of the mock data file from outside `src/data/` |
 | 22 | `npm run build` and `npm run lint` finish without errors | Run both commands |
+| 23 | The layout has three columns at 1280 pixels, two at 768 and one at 390, as described under "Layout" | Open the Feed, a post and a profile at each width |
+| 24 | The menu, and on a phone both bars, stay in place and never cover the end of the page | Scroll to the bottom of the Feed at 1280, 768 and 390 pixels |
+| 25 | The list of musicians shows the 7 other users, and each one opens that user's profile | Press every name at 1280 pixels |
+| 26 | Every button and navigation link is at least 44 pixels high | Measure them at 390 and 1280 pixels |
+| 27 | When the device asks for less transparency, the panels are solid | Emulate `prefers-reduced-transparency` in DevTools |
 
 The results are recorded in `specs/stage-1-checks.md`.

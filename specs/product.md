@@ -105,9 +105,13 @@ These are the technologies that the course recommends. A SQL database also fits 
 
 ## Design
 
-The look is a gig poster printed in one ink. The light mode is blue ink on cool white paper. The dark mode is pale ink on midnight blue.
+The app has the layout and the sizes of a familiar social network. Its character comes from what is behind the content: a wall printed like a gig poster, with the content on glass panels in front of it.
 
-- The app starts in the device's mode. A button in the header switches it, and the browser remembers the choice.
-- Headlines, names, the first letters that replace a missing photo, the links in the header, the label and button of the post form, and the empty message of a list of posts use the Karantina typeface. All other text uses Assistant.
+- **Wall:** the letters of ג׳אם, very large, each in a different typeface, printed in violet, pink and green dots. On a computer there is also a microphone, beside the posts and never behind them. The wall does not move when the page scrolls.
+- **Panels:** the menu, the post form, the posts, the top of a profile and the "not found" message are on frosted glass, through which the wall is seen blurred. Lists of short rows, such as comments and musicians, and the messages of empty lists are on solid panels. When the device asks for less transparency, all panels are solid.
+- **The accent green** marks only the current screen, a like, the main button, links back and the focused element.
+- **Photos** are round.
+- **Typefaces:** all text uses IBM Plex Sans Hebrew, with Geist for English and numbers. Only the logo, the wall, the first letters that replace a missing photo, and the name and cover of a profile use display typefaces. The name on a profile is in one of six display typefaces, and it is always the same one for the same user.
+- The app starts in the device's mode. A button in the menu switches it, and the browser remembers the choice.
 - Text has a contrast ratio of at least 4.5 to 1 in both modes.
 - Every action works with the keyboard, and the focused element is visible.

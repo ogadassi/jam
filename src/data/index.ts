@@ -18,6 +18,11 @@ export function getUser(id: User['id']): User | undefined {
   return users.find((user) => user.id === id)
 }
 
+/** All users except the current one. */
+export function getOtherUsers(): User[] {
+  return users.filter((user) => user.id !== currentUserId)
+}
+
 export function getPost(id: Post['id']): PostDetails | undefined {
   const post = allPosts().find((post) => post.id === id)
   return post && withDetails(post)

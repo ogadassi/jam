@@ -2,18 +2,11 @@
   display: grid;
   place-items: center;
   flex: none;
-  inline-size: var(--avatar-size, 84px);
-  block-size: var(--avatar-size, 84px);
-  background: var(--block);
-  color: var(--on-block);
-  font: 700 calc(var(--avatar-size, 84px) * 0.66) / 1 var(--font-display);
+  inline-size: var(--avatar-size);
+  block-size: var(--avatar-size);
+  border: 1px solid var(--edge);
+  border-radius: 50%;
+  background: linear-gradient(160deg, var(--photo-from), var(--photo-to));
+  font: 700 calc(var(--avatar-size) * 0.58) / 1 var(--font-display);
   object-fit: cover;
-}
-
-@media (max-width: 720px) {
-  .avatar {
-    inline-size: var(--avatar-size, 64px);
-    block-size: var(--avatar-size, 64px);
-    font-size: calc(var(--avatar-size, 64px) * 0.66);
-  }
 }

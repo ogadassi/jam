@@ -1,8 +1,10 @@
 .button {
   composes: count from './PostItem.module.css';
-  padding: 0;
-  border: 0;
-  background: none;
+}
+
+.button[aria-pressed='true'] {
+  color: var(--accent);
+  font-weight: 600;
 }
 
 .button[aria-pressed='true'] svg {

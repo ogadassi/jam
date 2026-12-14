@@ -1,6 +1,7 @@
 import { useRef, useState, type FormEvent } from 'react'
-import { addPost, MAX_POST_LENGTH, postLength } from '../data'
+import { addPost, getCurrentUser, MAX_POST_LENGTH, postLength } from '../data'
 import { textDirection } from '../textDirection'
+import { Avatar } from './Avatar'
 import styles from './PostForm.module.css'
 
 export function PostForm({ onPublish }: { onPublish: () => void }) {
@@ -26,15 +27,16 @@ export function PostForm({ onPublish }: { onPublish: () => void }) {
 
   return (
     <form className={styles.form} onSubmit={publish}>
-      <label className={styles.label} htmlFor="new-post">
-        פוסט חדש
-      </label>
-      <div>
+      <Avatar user={getCurrentUser()} />
+      <div className={styles.fields}>
+        <label className={styles.label} htmlFor="new-post">
+          פוסט חדש
+        </label>
         <textarea
           id="new-post"
           ref={field}
           className={styles.field}
-          rows={3}
+          rows={2}
           dir={textDirection(text)}
           value={text}
           onChange={(event) => {
