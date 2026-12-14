@@ -30,8 +30,7 @@
   outline-offset: 2px;
 }
 
-.author:hover .authorName,
-.content a:hover {
+.author:hover .authorName {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -52,18 +51,6 @@
   border-radius: 50%;
   background: currentColor;
   vertical-align: middle;
-}
-
-.content {
-  margin-block-start: 12px;
-  font-size: 1.0625rem;
-  line-height: 1.55;
-  white-space: pre-wrap;
-}
-
-/* The post on its own screen. */
-.large {
-  font-size: 1.25rem;
 }
 
 .counts {

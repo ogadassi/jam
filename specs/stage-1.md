@@ -103,12 +103,14 @@ In this order:
 
 The form has a field with the label פוסט חדש and the button פרסום. A post that cannot be published shows one of these messages next to the field:
 
-- Empty, or only spaces: אי אפשר לפרסם פוסט ריק.
+- Empty, or only spaces and other characters that cannot be seen: אי אפשר לפרסם פוסט ריק.
 - More than 500 characters, with the real count: הפוסט ארוך מדי: 501 תווים, והמקסימום הוא 500.
 
-Each post shows the author's photo and name, what they play and their city, the time, the full text, the number of likes and the number of comments. The number of likes is a button that likes the post, and a second press takes the like back. Its heart is filled when the current user likes the post. The button works the same way on every screen that shows the post.
+Each post shows the author's photo and name, what they play and their city, the time, the text, the number of likes and the number of comments. The number of likes is a button that likes the post, and a second press takes the like back. Its heart is filled when the current user likes the post. The button works the same way on every screen that shows the post.
 
 The author's photo, name and details are above the text.
+
+In the Feed and on a profile, a text of more than 5 lines is cut after the fifth line, and the button המשך קריאה is shown below it. The button opens the rest of the text in the same place, and then it is not shown any more. The text stays open until the page is refreshed, so the back button returns to the same place.
 
 Empty state: עדיין אין כאן פוסטים. אפשר להיות הראשונים.
 
@@ -117,7 +119,7 @@ Empty state: עדיין אין כאן פוסטים. אפשר להיות הראש
 In this order:
 
 1. A link back to the Feed.
-2. The post, with the same details as in the Feed.
+2. The post, with the same details as in the Feed and always with the full text.
 3. The heading תגובות, and the comments, oldest first. Each comment shows the author's photo and name, the time and the text.
 
 Empty state: אין תגובות עדיין.
@@ -146,7 +148,7 @@ Shown for an unknown address, an unknown post and an unknown user. It shows הע
 3. The visitor refreshes the page on a profile. The same profile is shown.
 4. The visitor opens the address of a post that does not exist. The "not found" screen is shown, with a link to the Feed.
 5. The visitor writes a post and presses פרסום. The post is shown first in the Feed, and the form is empty again.
-6. The visitor presses פרסום when the form is empty or contains only spaces. A message is shown, and no post is created.
+6. The visitor presses פרסום when the form is empty or contains only characters that cannot be seen. A message is shown, and no post is created.
 7. The visitor enters 501 characters and presses פרסום. A message is shown, no post is created, and the text stays in the form.
 8. The visitor likes a post. The number goes up by one. Pressing again brings it back.
 9. The visitor switches to dark mode and refreshes the page. The page is still dark.
@@ -183,7 +185,7 @@ Shown for an unknown address, an unknown post and an unknown user. It shows הע
 | A user with a name of at least 40 characters | Long names must wrap |
 | A user without a photo | The first letters are shown |
 | A user without posts | Empty state of the profile |
-| A post of exactly 500 characters | Longest allowed text |
+| A post of exactly 500 characters | Longest allowed text. It is cut, and המשך קריאה opens it |
 | A post with a long address that has no spaces | Must not cause horizontal scrolling |
 | A post with Hebrew, English and numbers | Direction of mixed text |
 | A post that starts with an English word and continues in Hebrew | Must stay right to left |
@@ -213,7 +215,7 @@ Each check starts from the original mock data.
 | 11 | A user without a photo is shown with the first letters of their name | Open that user's profile |
 | 12 | All screens run right to left, and mixed text is in the correct order | Read the mixed-language post |
 | 13 | A valid post is shown first in the Feed, and is still there after a refresh | Publish a post, then press F5 |
-| 14 | An empty post, or one with only spaces, is not created, and a message is shown | Press פרסום with an empty form, then with spaces |
+| 14 | An empty post, or one with only characters that cannot be seen, is not created, and a message is shown | Press פרסום with an empty form, then with spaces, then with the character U+200B |
 | 15 | A post of 500 characters is created. A post of 501 characters is not, a message is shown, and the text stays | Paste each text and press פרסום |
 | 16 | A like raises the number by one, and a second press lowers it back. The state is the same on every screen and after a refresh | Like a post in the Feed, open it, then press F5 |
 | 17 | The app starts in the device's mode. The button switches it, and the choice is kept after a refresh | Change `prefers-color-scheme` in DevTools, then press the button and F5 |
@@ -226,6 +228,8 @@ Each check starts from the original mock data.
 | 24 | The menu, and on a phone both bars, stay in place and never cover the end of the page | Scroll to the bottom of the Feed at 1280, 768 and 390 pixels |
 | 25 | The list of musicians shows the 7 other users, and each one opens that user's profile | Press every name at 1280 pixels |
 | 26 | Every button and navigation link is at least 44 pixels high | Measure them at 390 and 1280 pixels |
-| 27 | When the device asks for less transparency, the panels are solid | Emulate `prefers-reduced-transparency` in DevTools |
+| 27 | When the device asks for less transparency, every panel is solid | Emulate `prefers-reduced-transparency` in DevTools, and open the Feed, a post, a profile and an empty state |
+| 28 | In the Feed and on a profile, a text of more than 5 lines is cut, and המשך קריאה opens all of it. A shorter text has no button. The post screen shows the full text. After the back button, the text is still open and the page is at the same place | Press the button of the 500-character post at 1280 and 390 pixels, scroll down, open a post and go back |
+| 29 | In Chrome and Edge, the edge of the menu bends the wall at 768 and 1280 pixels, and so does the edge of the list of musicians at 1280. The panels that scroll do not bend it, and at 390 pixels nothing does | Look at the edges at each width, and find the panels whose `backdrop-filter` has a `url()` |
 
 The results are recorded in `specs/stage-1-checks.md`.

@@ -1,5 +1,5 @@
 .comments {
-  composes: solid from '../components/Panel.module.css';
+  composes: glass from '../components/Panel.module.css';
 }
 
 .title {

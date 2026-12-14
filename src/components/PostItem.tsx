@@ -1,10 +1,10 @@
 import { Link } from 'react-router'
 import type { PostDetails } from '../data'
 import { formatTime } from '../formatTime'
-import { textDirection } from '../textDirection'
 import { Avatar } from './Avatar'
 import { LikeButton } from './LikeButton'
 import styles from './PostItem.module.css'
+import { PostText } from './PostText'
 
 type Props = {
   post: PostDetails
@@ -38,12 +38,7 @@ export function PostItem({ post, linksToPost = true }: Props) {
           {formatTime(post.createdAt)}
         </time>
       </p>
-      <p
-        className={linksToPost ? styles.content : `${styles.content} ${styles.large}`}
-        dir={textDirection(post.content)}
-      >
-        {linksToPost ? <Link to={address}>{post.content}</Link> : post.content}
-      </p>
+      <PostText post={post} address={linksToPost ? address : undefined} />
       <div className={styles.counts}>
         <LikeButton post={post} />
         {linksToPost ? (

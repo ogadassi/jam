@@ -1,9 +1,10 @@
 .panel {
-  composes: solid from './Panel.module.css';
+  composes: glass from './Panel.module.css';
   position: sticky;
   inset-block-start: var(--page-margin);
+  display: flex;
+  flex-direction: column;
   max-block-size: calc(100vh - 2 * var(--page-margin));
-  overflow-y: auto;
   padding-block: 16px 8px;
 }
 
@@ -13,6 +14,11 @@
   font-weight: 700;
 }
 
+/* Only the names scroll on a low screen, so that the light on the rim of the glass stays in place. */
+.list {
+  overflow-y: auto;
+}
+
 .user {
   --avatar-size: 40px;
 
@@ -20,14 +26,16 @@
   align-items: center;
   gap: 12px;
   min-block-size: 56px;
-  padding: 8px 16px;
+  margin-inline: 8px;
+  padding: 8px;
+  border-radius: 12px;
 }
 
 .user:hover {
   background: var(--hover);
 }
 
-/* The panel cuts off what is outside it. */
+/* The list cuts off what is outside it. */
 .user:focus-visible {
   outline-offset: -3px;
 }

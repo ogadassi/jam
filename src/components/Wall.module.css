@@ -52,10 +52,13 @@
   rotate: 7deg;
 }
 
-/* Beside the posts and never behind them, because text over its black and white parts is hard to read. */
+/*
+ * Beside the posts and below the list of musicians, and never behind them, because text over its black and
+ * white parts is hard to read. In a low window it moves down, to stay below the list.
+ */
 .microphone {
   position: absolute;
-  inset-block-end: -190px;
+  inset-block-end: min(-190px, 100vh - 945px);
   inset-inline-end: calc(50vw - 735px);
   inline-size: 540px;
   rotate: 16deg;

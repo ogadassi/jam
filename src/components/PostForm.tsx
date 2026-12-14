@@ -1,5 +1,5 @@
 import { useRef, useState, type FormEvent } from 'react'
-import { addPost, getCurrentUser, MAX_POST_LENGTH, postLength } from '../data'
+import { addPost, getCurrentUser, isBlank, MAX_POST_LENGTH, postLength } from '../data'
 import { textDirection } from '../textDirection'
 import { Avatar } from './Avatar'
 import styles from './PostForm.module.css'
@@ -58,8 +58,8 @@ export function PostForm({ onPublish }: { onPublish: () => void }) {
 }
 
 function findProblem(content: string): string | null {
+  if (isBlank(content)) return 'אי אפשר לפרסם פוסט ריק.'
   const length = postLength(content)
-  if (length === 0) return 'אי אפשר לפרסם פוסט ריק.'
   if (length > MAX_POST_LENGTH) {
     return `הפוסט ארוך מדי: ${length} תווים, והמקסימום הוא ${MAX_POST_LENGTH}.`
   }

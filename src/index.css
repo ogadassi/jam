@@ -15,7 +15,6 @@
   /* Panels */
   --glass: rgb(255 255 255 / 62%);
   --solid: #ffffff;
-  --solid-deep: #f5fbf8;
   --hover: rgb(11 31 24 / 7%);
   --edge: rgb(11 31 24 / 10%);
   --rim: #ffffff;
@@ -54,7 +53,6 @@
 
   --glass: rgb(4 19 14 / 60%);
   --solid: #10271f;
-  --solid-deep: #0b1f18;
   --hover: rgb(255 255 255 / 9%);
   --edge: rgb(255 255 255 / 12%);
   --rim: rgb(255 255 255 / 70%);

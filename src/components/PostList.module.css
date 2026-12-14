@@ -5,7 +5,7 @@
 }
 
 .empty {
-  composes: solid from './Panel.module.css';
+  composes: glass from './Panel.module.css';
   padding: 20px 16px;
   color: var(--ink-soft);
 }

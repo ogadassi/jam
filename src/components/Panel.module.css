@@ -1,6 +1,6 @@
 /*
- * The two surfaces that hold content. Other styles use them with `composes`.
- * `:where` lets those styles override them, in whatever order the files are loaded.
+ * The surface that holds content. Other styles use it with `composes`.
+ * `:where` lets those styles override it, in whatever order the files are loaded.
  */
 
 :where(.glass) {
@@ -9,8 +9,9 @@
   border-radius: var(--radius);
   background: var(--glass);
   box-shadow: var(--shadow);
-  -webkit-backdrop-filter: blur(18px) saturate(1.6);
-  backdrop-filter: blur(18px) saturate(1.6);
+  /* src/glassEdge.ts sets a blur that also bends the edge, on some of the panels. */
+  -webkit-backdrop-filter: var(--bent-blur, blur(18px)) saturate(1.6);
+  backdrop-filter: var(--bent-blur, blur(18px)) saturate(1.6);
 }
 
 /* Light on the rim of the glass, brightest at the top corner. The mask leaves only the rim. */
@@ -25,13 +26,6 @@
     linear-gradient(#000 0 0) content-box exclude,
     linear-gradient(#000 0 0);
   pointer-events: none;
-}
-
-:where(.solid) {
-  border: 1px solid var(--edge);
-  border-radius: var(--radius);
-  background: linear-gradient(var(--solid), var(--solid-deep));
-  box-shadow: var(--shadow);
 }
 
 @media (prefers-reduced-transparency: reduce) {

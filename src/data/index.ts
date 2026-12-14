@@ -7,7 +7,7 @@ import { getNewPosts } from './newPosts'
 import type { CommentDetails, Post, PostDetails, User } from './types'
 
 export { setLiked } from './myLikes'
-export { addPost, MAX_POST_LENGTH, postLength } from './newPosts'
+export { addPost, isBlank, MAX_POST_LENGTH, postLength } from './newPosts'
 export type { CommentDetails, PostDetails, User } from './types'
 
 export function getCurrentUser(): User {
