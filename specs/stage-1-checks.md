@@ -64,13 +64,16 @@ The review found that after the back button an opened post was cut again, so the
 
 At first the posts bent the wall too. Scrolling was then half as fast on a strong computer, so only the two panels that stay in place bend it.
 
+The approved plan for the new edge split the red and blue of the wall itself. That also made scrolling half as fast, so the edge draws a thin blue and red fringe along the rim instead. The owner saw both and chose the fringe.
+
 ## Where the work cycle was not followed
 
-The coding agent broke the cycle of `CLAUDE.md` three times, and said so only later:
+The coding agent broke the cycle of `CLAUDE.md` four times, and said so only later:
 
 - **Approval (step 4):** the plan of `fix/logo-before-font` was approved as a change of one line. The agent then changed three settings without asking again.
 - **Spec (step 2):** the heading above the comments was built before it was in the spec. The spec was updated afterwards.
 - **Fix (step 8):** some fixes that were made after a review were not reviewed again.
+- **Build (step 5):** when the colour split of the approved glass edge proved too slow, the agent built the fringe first and asked the owner afterwards, instead of stopping first.
 
 ## Course checklist
 
@@ -85,10 +88,10 @@ The coding agent broke the cycle of `CLAUDE.md` three times, and said so only la
 | The screens are readable at the width of a computer and of a phone | Passed, criteria 8 and 9 |
 | A long name, a long post and an empty state are shown properly | Passed, criteria 9 and 10 |
 | `CLAUDE.md` contains the work cycle | Passed |
-| Every feature and fix was built in its own branch, reviewed by the subagent and merged | Passed for the 6 feature branches and the logo fix. The README and the line endings were committed directly to `main`, and the specs were added together with the reviewer, so it did not review them. The redesign is in its own branch |
-| The repository on GitHub is up to date | To check after the redesign is merged |
+| Every feature and fix was built in its own branch, reviewed by the subagent and merged | Passed for the 6 feature branches, the logo fix and the two parts of the redesign (`feature/glass-redesign` and `feature/english-first`). The README and the line endings were committed directly to `main`, and the specs were added together with the reviewer, so it did not review them |
+| The repository on GitHub is up to date | Passed: `main` was pushed with both parts of the redesign on 17 December |
 | `node_modules` is not in the repository | Passed |
-| A new clone runs with the steps in `CLAUDE.md` | To check after the redesign is merged. It passed before the redesign |
+| A new clone runs with the steps in `CLAUDE.md` | Passed on 17 December: a new clone installed, built, passed the style check and opened an inner screen with `npm run dev`, with no errors |
 
 ## Not checked
 
