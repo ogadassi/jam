@@ -15,40 +15,32 @@
 }
 
 /* The ink runs out into printed dots. */
-.gimel,
-.alef,
-.mem {
+.j,
+.a,
+.m {
   mask: url('/wall/dots.webp') center / cover;
 }
 
-.gimel {
-  inset-block-start: 8vh;
-  inset-inline-start: -6vw;
+.j {
+  inset-block-start: -10vh;
+  inset-inline-start: -2vw;
   color: var(--print-violet);
-  font: 900 92vh 'Frank Ruhl Libre', serif;
+  font: 900 112vh 'Frank Ruhl Libre', serif;
 }
 
-.geresh {
-  inset-block-start: -16vh;
+.a {
+  inset-block-start: -52vh;
   inset-inline-start: 27vw;
-  color: var(--print-pink);
-  font: 700 64vh var(--font-display);
-  rotate: 14deg;
-}
-
-.alef {
-  inset-block-start: -30vh;
-  inset-inline-start: 34vw;
   color: var(--print-green);
-  font: 700 150vh var(--font-display);
+  font: 700 190vh var(--font-display);
   rotate: -5deg;
 }
 
-.mem {
-  inset-block-start: 26vh;
-  inset-inline-end: -7vw;
-  color: var(--print-lilac);
-  font: 900 88vh Rubik, sans-serif;
+.m {
+  inset-block-start: 14vh;
+  inset-inline-end: -8vw;
+  color: var(--print-pink);
+  font: 900 92vh Rubik, sans-serif;
   rotate: 7deg;
 }
 
@@ -61,7 +53,13 @@
   inset-block-end: min(-190px, 100vh - 945px);
   inset-inline-end: calc(50vw - 735px);
   inline-size: 540px;
+  rotate: -16deg;
+  scale: -1 1;
+}
+
+:root[dir='rtl'] .microphone {
   rotate: 16deg;
+  scale: 1;
 }
 
 @media (max-width: 1139px) {
@@ -71,25 +69,19 @@
 }
 
 @media (max-width: 719px) {
-  .gimel {
-    inset-block-start: 40vw;
-    inset-inline-start: -12vw;
-    font-size: 108vw;
+  .j {
+    inset-block-start: 30vw;
+    inset-inline-start: -8vw;
+    font-size: 130vw;
   }
 
-  .geresh {
-    inset-block-start: 2vw;
-    inset-inline-start: 42vw;
-    font-size: 70vw;
+  .a {
+    inset-block-start: 0;
+    inset-inline-start: 34vw;
+    font-size: 190vw;
   }
 
-  .alef {
-    inset-block-start: 8vw;
-    inset-inline-start: 30vw;
-    font-size: 176vw;
-  }
-
-  .mem {
+  .m {
     inset-block-start: 100vw;
     inset-inline-end: -16vw;
     font-size: 104vw;

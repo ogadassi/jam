@@ -1,6 +1,6 @@
 # Jam
 
-A social network for musicians and bands, in Hebrew, right to left. It is built in five stages. `specs/product.md` describes the whole product, and each stage has its own spec, such as `specs/stage-1.md`.
+A social network for musicians and bands. The interface is in English, left to right, with a Hebrew version, right to left. It is built in five stages. `specs/product.md` describes the whole product, and each stage has its own spec, such as `specs/stage-1.md`.
 
 Current stage: 1 (frontend with mock data, no server and no database).
 
@@ -34,7 +34,7 @@ Every feature and every fix goes through all of these steps, in this order. Do n
 - When a requirement changes, update the spec first and only then the code.
 - Do not add anything that the spec does not ask for. Suggest it to me instead.
 - Screens and components get data only through `src/data/`. Never import the mock data anywhere else, because stage 2 replaces it with the server.
-- Interface text is in Hebrew. Code, comments, specs and commit messages are in English.
+- Interface text is in English and in Hebrew, both in `src/texts.ts`. Code, comments, specs and commit messages are in English.
 - Use logical CSS properties (`margin-inline-start`, not `margin-left`), so that the layout follows the text direction.
-- Use the colours defined in the theme, and check every change in both light and dark mode.
+- Use the colours defined in the theme, and check every change in both languages and in both light and dark mode.
 - The repository is public. Never commit passwords, keys or personal details.

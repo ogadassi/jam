@@ -28,8 +28,12 @@
   mask: url('/wall/dots.webp') center / cover;
   translate: 0 -46%;
   /* The start of the word. CSS has no logical value for this. */
-  transform-origin: 100% 50%;
+  transform-origin: 0 50%;
   rotate: -5deg;
+}
+
+.cover span:dir(rtl) {
+  transform-origin: 100% 50%;
 }
 
 /* The photo overlaps the cover by half. */

@@ -1,6 +1,8 @@
 import { Link } from 'react-router'
 import type { PostDetails } from '../data'
 import { formatTime } from '../formatTime'
+import { ownText } from '../textDirection'
+import { useLanguage } from '../language'
 import { Avatar } from './Avatar'
 import { LikeButton } from './LikeButton'
 import styles from './PostItem.module.css'
@@ -13,6 +15,7 @@ type Props = {
 }
 
 export function PostItem({ post, linksToPost = true }: Props) {
+  const { language, texts } = useLanguage()
   const { author } = post
   const address = `/posts/${post.id}`
   const commentCount = (
@@ -20,7 +23,7 @@ export function PostItem({ post, linksToPost = true }: Props) {
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <path d="M4 5h16v11H11l-5 4v-4H4z" />
       </svg>
-      {post.commentCount === 1 ? 'תגובה אחת' : `${post.commentCount} תגובות`}
+      {texts.comments(post.commentCount)}
     </>
   )
 
@@ -29,13 +32,17 @@ export function PostItem({ post, linksToPost = true }: Props) {
       <h2>
         <Link to={`/users/${author.id}`} className={styles.author}>
           <Avatar user={author} />
-          <span className={styles.authorName}>{author.name}</span>
+          <bdi className={styles.authorName} {...ownText(author.name)}>
+            {author.name}
+          </bdi>
         </Link>
       </h2>
       <p className={styles.details}>
-        {author.instrument}, {author.city}{' '}
+        <bdi {...ownText(`${author.instrument}, ${author.city}`)}>
+          {author.instrument}, {author.city}
+        </bdi>{' '}
         <time className={styles.time} dateTime={post.createdAt}>
-          {formatTime(post.createdAt)}
+          {formatTime(post.createdAt, language)}
         </time>
       </p>
       <PostText post={post} address={linksToPost ? address : undefined} />

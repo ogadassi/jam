@@ -25,6 +25,11 @@
   font-weight: 600;
 }
 
+/* The arrow points back, to where the line starts. */
+:root[dir='rtl'] .link svg {
+  scale: -1 1;
+}
+
 .link:hover {
   text-decoration: underline;
   text-underline-offset: 3px;

@@ -1,7 +1,8 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import type { PostDetails } from '../data'
-import { textDirection } from '../textDirection'
+import { useLanguage } from '../language'
+import { ownText } from '../textDirection'
 import styles from './PostText.module.css'
 
 type Props = {
@@ -15,6 +16,7 @@ const openedPosts = new Set<string>()
 
 /** The text of a post. A long text that links to the post is cut until the visitor opens the rest. */
 export function PostText({ post, address }: Props) {
+  const { texts } = useLanguage()
   const text = useRef<HTMLParagraphElement>(null)
   const link = useRef<HTMLAnchorElement>(null)
   const more = useRef<HTMLButtonElement>(null)
@@ -51,7 +53,7 @@ export function PostText({ post, address }: Props) {
 
   if (address === undefined) {
     return (
-      <p className={`${styles.text} ${styles.large}`} dir={textDirection(post.content)}>
+      <p className={`${styles.text} ${styles.large}`} {...ownText(post.content)}>
         {post.content}
       </p>
     )
@@ -62,7 +64,7 @@ export function PostText({ post, address }: Props) {
       <p
         ref={text}
         className={isLimited ? `${styles.text} ${styles.limited}` : styles.text}
-        dir={textDirection(post.content)}
+        {...ownText(post.content)}
       >
         <Link ref={link} to={address}>
           {post.content}
@@ -70,7 +72,7 @@ export function PostText({ post, address }: Props) {
       </p>
       {isLimited && (
         <button ref={more} type="button" className={styles.more} hidden onClick={open}>
-          המשך קריאה
+          {texts.readMore}
         </button>
       )}
     </>

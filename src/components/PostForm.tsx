@@ -1,21 +1,25 @@
 import { useRef, useState, type FormEvent } from 'react'
 import { addPost, getCurrentUser, isBlank, MAX_POST_LENGTH, postLength } from '../data'
-import { textDirection } from '../textDirection'
+import { useLanguage } from '../language'
+import { ownText } from '../textDirection'
 import { Avatar } from './Avatar'
 import styles from './PostForm.module.css'
 
+type Problem = 'empty' | 'tooLong'
+
 export function PostForm({ onPublish }: { onPublish: () => void }) {
+  const { texts } = useLanguage()
   const [text, setText] = useState('')
-  const [error, setError] = useState('')
+  const [problem, setProblem] = useState<Problem | null>(null)
   const field = useRef<HTMLTextAreaElement>(null)
 
   function publish(event: FormEvent) {
     event.preventDefault()
     const content = text.trim()
-    const problem = findProblem(content)
+    const found = findProblem(content)
 
-    if (problem) {
-      setError(problem)
+    if (found) {
+      setProblem(found)
       field.current?.focus()
       return
     }
@@ -30,38 +34,34 @@ export function PostForm({ onPublish }: { onPublish: () => void }) {
       <Avatar user={getCurrentUser()} />
       <div className={styles.fields}>
         <label className={styles.label} htmlFor="new-post">
-          פוסט חדש
+          {texts.newPost}
         </label>
         <textarea
           id="new-post"
           ref={field}
           className={styles.field}
           rows={2}
-          dir={textDirection(text)}
+          {...ownText(text)}
           value={text}
           onChange={(event) => {
             setText(event.target.value)
-            setError('')
+            setProblem(null)
           }}
-          aria-invalid={error !== ''}
-          aria-describedby={error ? 'new-post-error' : undefined}
+          aria-invalid={problem !== null}
+          aria-describedby={problem ? 'new-post-error' : undefined}
         />
-        {error && (
+        {problem && (
           <p id="new-post-error" className={styles.error} role="alert">
-            {error}
+            {problem === 'empty' ? texts.postIsEmpty : texts.postIsTooLong(postLength(text.trim()), MAX_POST_LENGTH)}
           </p>
         )}
-        <button className={styles.button}>פרסום</button>
+        <button className={styles.button}>{texts.publish}</button>
       </div>
     </form>
   )
 }
 
-function findProblem(content: string): string | null {
-  if (isBlank(content)) return 'אי אפשר לפרסם פוסט ריק.'
-  const length = postLength(content)
-  if (length > MAX_POST_LENGTH) {
-    return `הפוסט ארוך מדי: ${length} תווים, והמקסימום הוא ${MAX_POST_LENGTH}.`
-  }
-  return null
+function findProblem(content: string): Problem | null {
+  if (isBlank(content)) return 'empty'
+  return postLength(content) > MAX_POST_LENGTH ? 'tooLong' : null
 }
