@@ -1,37 +1,75 @@
-/* The same columns as a post, so that the photo lines up with the authors below it. */
 .profile {
-  --avatar-size: var(--author-width);
+  --avatar-size: 128px;
+  --cover-height: 200px;
+  --cover-letters: 350px;
+  --name-size: 44px;
 
-  display: grid;
-  grid-template-columns: var(--author-width) minmax(0, 1fr);
-  gap: 20px var(--author-gap);
-  align-items: end;
-  margin-block-end: 40px;
+  composes: glass from '../components/Panel.module.css';
+  padding: var(--cover-height) 20px 20px;
+}
+
+.cover {
+  position: absolute;
+  inset: 0 0 auto;
+  block-size: var(--cover-height);
+  overflow: hidden;
+  border-radius: calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0 0;
+  background: linear-gradient(200deg, var(--print-violet) 20%, var(--print-green));
+}
+
+.cover span {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: -0.04em;
+  color: var(--print-pink);
+  font: var(--name-weight) calc(var(--cover-letters) * var(--name-scale)) / 0.9 var(--name-family), sans-serif;
+  white-space: nowrap;
+  opacity: 0.8;
+  mask: url('/wall/dots.webp') center / cover;
+  translate: 0 -46%;
+  /* The start of the word. CSS has no logical value for this. */
+  transform-origin: 100% 50%;
+  rotate: -5deg;
+}
+
+/* The photo overlaps the cover by half. */
+.photo {
+  position: relative;
+  inline-size: max-content;
+  margin-block-start: calc(var(--avatar-size) / -2);
+  border: 4px solid var(--solid);
+  border-radius: 50%;
+  background: var(--solid);
+  box-shadow: var(--shadow);
 }
 
 .name {
-  font: 700 6rem/0.84 var(--font-display);
+  margin-block: 12px 4px;
+  font: var(--name-weight) calc(var(--name-size) * var(--name-scale)) / 1.05 var(--name-family), sans-serif;
 }
 
 .details {
-  margin-block-start: 16px;
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
 }
 
 .bio {
   margin-block-start: 8px;
-  font-size: 1.5rem;
-  font-weight: 600;
-  line-height: 1.42;
+  font-size: 1.0625rem;
 }
 
-@media (max-width: 720px) {
+.count {
+  margin-block-start: 12px;
+  font-weight: 700;
+}
+
+@media (max-width: 719px) {
   .profile {
-    --avatar-size: 128px;
+    --avatar-size: 96px;
+    --cover-height: 140px;
+    --cover-letters: 250px;
+    --name-size: 40px;
 
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .name {
-    font-size: 4rem;
+    padding-inline: 16px;
   }
 }

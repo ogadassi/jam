@@ -7,7 +7,7 @@ import { getNewPosts } from './newPosts'
 import type { CommentDetails, Post, PostDetails, User } from './types'
 
 export { setLiked } from './myLikes'
-export { addPost, MAX_POST_LENGTH, postLength } from './newPosts'
+export { addPost, isBlank, MAX_POST_LENGTH, postLength } from './newPosts'
 export type { CommentDetails, PostDetails, User } from './types'
 
 export function getCurrentUser(): User {
@@ -16,6 +16,11 @@ export function getCurrentUser(): User {
 
 export function getUser(id: User['id']): User | undefined {
   return users.find((user) => user.id === id)
+}
+
+/** All users except the current one. */
+export function getOtherUsers(): User[] {
+  return users.filter((user) => user.id !== currentUserId)
 }
 
 export function getPost(id: Post['id']): PostDetails | undefined {

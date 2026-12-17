@@ -1,11 +1,11 @@
 .list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: inherit;
 }
 
 .empty {
-  padding-block: 20px;
-  border-block-start: 8px solid;
-  font: 700 3rem/1 var(--font-display);
+  composes: glass from './Panel.module.css';
+  padding: 20px 16px;
+  color: var(--ink-soft);
 }

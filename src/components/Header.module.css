@@ -1,103 +1,168 @@
 .header {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 18px;
-  padding: 12px var(--page-margin);
-  background: var(--block);
-  color: var(--on-block);
-}
-
-/* The edge of the ink block fades out in printed dots. */
-.header::after {
-  content: '';
-  position: absolute;
-  inset-inline: 0;
-  inset-block-start: 100%;
-  block-size: 36px;
-  background: radial-gradient(circle, var(--block) 0 4.6px, transparent 5px) 0 0 / 12px 12px;
-  mask: linear-gradient(#000, transparent);
-  pointer-events: none;
-}
-
-/* Until Karantina has loaded, the large logo is shown in a wider font that would make the page scroll sideways. */
-.title {
-  min-inline-size: 0;
-  overflow-x: clip;
-  font: inherit;
-}
-
-/* Inside the logo, because the title cuts off what is beside it. */
-.title .logo:focus-visible {
-  outline-offset: -3px;
+  composes: glass from './Panel.module.css';
+  position: sticky;
+  inset-block-start: var(--page-margin);
+  display: grid;
+  gap: 12px;
+  padding: 14px 12px 12px;
 }
 
 .logo {
-  font: 700 4rem/0.8 var(--font-display);
-  white-space: nowrap;
-  text-decoration: none;
-}
+  --logo-size: 45px;
 
-.tools {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 1px;
+  inline-size: max-content;
+  block-size: 56px;
+  padding-inline: 12px;
+  white-space: nowrap;
+}
+
+.logo span:nth-child(1) {
+  font: 900 var(--logo-size) / 1 'Frank Ruhl Libre', serif;
+}
+
+.logo span:nth-child(2) {
+  font: 700 calc(var(--logo-size) * 1.15) / 1 var(--font-display);
+}
+
+.logo span:nth-child(3) {
+  font: 700 calc(var(--logo-size) * 1.5) / 1 var(--font-display);
+}
+
+.logo span:nth-child(4) {
+  font: 900 calc(var(--logo-size) * 0.9) / 1 Rubik, sans-serif;
 }
 
 .nav {
-  display: flex;
-  gap: 24px;
-  font: 400 2rem/1 var(--font-display);
+  display: grid;
+  gap: 4px;
 }
 
 .nav a {
   display: flex;
   align-items: center;
-  min-block-size: 44px;
-  border-block: 5px solid transparent;
-  white-space: nowrap;
-  text-decoration: none;
+  gap: 14px;
+  min-block-size: 48px;
+  padding-inline: 14px;
+  border-radius: 14px;
+  font-size: 1.0625rem;
+  font-weight: 500;
+}
+
+.nav a:hover {
+  background: var(--hover);
 }
 
 .nav a[aria-current='page'] {
-  border-block-end-color: currentColor;
+  background: var(--solid);
+  box-shadow: 0 0 0 1px var(--edge);
+  color: var(--accent);
+  font-weight: 700;
 }
 
-.large {
-  align-items: flex-start;
-  padding-block: 20px 0;
-}
-
-.large .logo {
-  display: block;
-  padding-block-end: 0.1em;
-  font-size: clamp(9.5rem, 34vw, 22rem);
-  line-height: 0.72;
-}
-
-@media (max-width: 720px) {
+@media (max-width: 1139px) {
   .header {
-    flex-direction: column-reverse;
-    align-items: stretch;
-    gap: 8px;
-    padding-block: 8px 16px;
-  }
-
-  .tools {
-    justify-content: space-between;
+    justify-items: center;
+    padding: 12px 8px;
   }
 
   .logo {
-    align-self: flex-start;
+    --logo-size: 31px;
+
+    block-size: 44px;
+    padding-inline: 0;
+  }
+}
+
+/* Tablet: only the icons are seen. Screen readers still read the labels. */
+@media (min-width: 720px) and (max-width: 1139px) {
+  .nav a {
+    justify-content: center;
+    inline-size: 56px;
+    min-block-size: 56px;
+    padding: 0;
   }
 
-  .large {
-    gap: 18px;
-    padding-block-end: 0;
+  .nav a span {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+/* Phone: a bar at the top, and the links in a bar at the bottom. */
+@media (max-width: 719px) {
+  .header {
+    z-index: 1;
+    inset-block-start: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    block-size: 56px;
+    padding: 0 12px;
+    border-width: 0 0 1px;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 
-  .large .logo {
-    font-size: 66vw;
+  .header::after {
+    display: none;
+  }
+
+  /* The glass of both bars. On the header itself it would hold the bottom bar inside the header. */
+  .header::before,
+  .nav::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--glass);
+    -webkit-backdrop-filter: blur(20px) saturate(1.6);
+    backdrop-filter: blur(20px) saturate(1.6);
+  }
+
+  .nav {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 1;
+    display: flex;
+    gap: 0;
+    border-block-start: 1px solid var(--edge);
+  }
+
+  .nav a {
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    min-block-size: 60px;
+    border-radius: 0;
+    font-size: 0.8125rem;
+    line-height: 1.2;
+  }
+
+  .nav a[aria-current='page'] {
+    background: none;
+    box-shadow: none;
+  }
+
+  .nav a:focus-visible {
+    outline-offset: -4px;
+  }
+}
+
+@media (max-width: 719px) and (prefers-reduced-transparency: reduce) {
+  .header::before,
+  .nav::before {
+    background: var(--solid);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 }

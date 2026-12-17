@@ -29,7 +29,7 @@ The interface is in Hebrew, and every screen runs right to left. Posts can conta
 | --- | --- |
 | Sign up and log in | Email and password, or Google. From stage 3, every screen except sign up and log in requires a logged-in user. |
 | Profile | A user edits only their own profile. |
-| Posts | Text of 1 to 500 characters. A user deletes only their own posts. Posts are not edited after publishing. |
+| Posts | Text of 1 to 500 characters. A user edits and deletes only their own posts. |
 | Feed | All posts, newest first. Once following is built, a second view shows only posts from followed users. |
 | Comments | Text of 1 to 300 characters, oldest first. A user deletes only their own comments. |
 | Likes | One like per user per post. Pressing again removes the like. |
@@ -37,6 +37,7 @@ The interface is in Hebrew, and every screen runs right to left. Posts can conta
 | Chat | Between two users, text only. |
 | Notifications | For a new like, comment, follower or chat message. A user's own actions do not notify them. |
 | Photos in posts | Extension. One photo per post. |
+| Audio clips in posts | Extension. One clip per post, up to 3 minutes. |
 | User search | Extension. By name, instrument or city. |
 | Groups | Extension. Any user opens a group, and any user joins it. A post belongs to one group or to no group. |
 
@@ -44,7 +45,7 @@ The spec of each stage says which capabilities are built in it.
 
 ## Out of scope
 
-- Audio and video upload, and music streaming.
+- Video upload, and music streaming.
 - Group chat, calls and voice messages.
 - Reposts, hashtags and mentions.
 - Ticket sales, payments and advertising.
@@ -105,9 +106,13 @@ These are the technologies that the course recommends. A SQL database also fits 
 
 ## Design
 
-The look is a gig poster printed in one ink. The light mode is blue ink on cool white paper. The dark mode is pale ink on midnight blue.
+The app has the layout and the sizes of a familiar social network. Its character comes from what is behind the content: a wall printed like a gig poster, with the content on glass panels in front of it.
 
-- The app starts in the device's mode. A button in the header switches it, and the browser remembers the choice.
-- Headlines, names, the first letters that replace a missing photo, the links in the header, the label and button of the post form, and the empty message of a list of posts use the Karantina typeface. All other text uses Assistant.
+- **Wall:** the letters of ג׳אם, very large, each in a different typeface, printed in violet, pink and green dots. On a computer there is also a microphone, beside the posts and never behind them. The wall does not move when the page scrolls.
+- **Panels:** the content is on panels of frosted glass, through which the wall is seen blurred. On a computer and a tablet, the menu and the list of musicians also bend the wall at their edge, as thick glass does. The panels that scroll do not, because it makes scrolling slow. Only browsers based on Chromium, such as Chrome and Edge, can draw the bent edge. Other browsers show the blur alone. When the device asks for less transparency, all panels are solid.
+- **The accent green** marks only the current screen, a like, the main button, links back and the focused element.
+- **Photos** are round.
+- **Typefaces:** all text uses IBM Plex Sans Hebrew, with Geist for English and numbers. Only the logo, the wall, the first letters that replace a missing photo, and the name and cover of a profile use display typefaces. The name on a profile is in one of six display typefaces, and it is always the same one for the same user.
+- The app starts in the device's mode. A button in the menu switches it, and the browser remembers the choice.
 - Text has a contrast ratio of at least 4.5 to 1 in both modes.
 - Every action works with the keyboard, and the focused element is visible.

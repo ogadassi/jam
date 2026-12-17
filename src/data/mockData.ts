@@ -19,7 +19,7 @@ export const users: User[] = [
     bio: 'מנגן קלידים בשני הרכבים ומחפש שלישי. אוהב אורגנים ישנים וכבלים מסודרים.',
     instrument: 'קלידים',
     city: 'גבעתיים',
-    avatarUrl: '/avatars/keys.svg',
+    avatarUrl: '/avatars/keys.webp',
   },
   {
     id: 'u2',
@@ -27,7 +27,7 @@ export const users: User[] = [
     bio: 'גיטרה בטריו פוסט־פאנק. חזרות בימי שלישי, הופעות מתי שנותנים.',
     instrument: 'גיטרה',
     city: 'תל אביב',
-    avatarUrl: '/avatars/guitar.svg',
+    avatarUrl: '/avatars/guitar.webp',
   },
   {
     id: 'u3',
@@ -35,7 +35,7 @@ export const users: User[] = [
     bio: 'מתופף ומורה לתופים. עונה על כל שאלה על כיוון עורות.',
     instrument: 'תופים',
     city: 'רמת גן',
-    avatarUrl: '/avatars/drums.svg',
+    avatarUrl: '/avatars/drums.webp',
   },
   {
     id: 'u4',
@@ -43,7 +43,7 @@ export const users: User[] = [
     bio: 'רביעיית רוק מחיפה. החומר החדש יוצא בחורף.',
     instrument: 'להקה',
     city: 'חיפה',
-    avatarUrl: '/avatars/band.svg',
+    avatarUrl: '/avatars/band.webp',
   },
   {
     // Edge case: no photo.
@@ -60,7 +60,7 @@ export const users: User[] = [
     bio: 'ארבעים נגנים מאחד עשר יישובים. מתאמנים בחדר האוכל הישן.',
     instrument: 'תזמורת',
     city: 'עפולה',
-    avatarUrl: '/avatars/violin.svg',
+    avatarUrl: '/avatars/violin.webp',
   },
   {
     id: 'u7',
@@ -68,7 +68,7 @@ export const users: User[] = [
     bio: 'הפקה ומיקס. עובד מהבית, שומע הכול פעמיים גם באוטו.',
     instrument: 'הפקה מוזיקלית',
     city: 'באר שבע',
-    avatarUrl: '/avatars/mixer.svg',
+    avatarUrl: '/avatars/mixer.webp',
   },
   {
     // Edge case: no posts.
@@ -77,7 +77,7 @@ export const users: User[] = [
     bio: 'חליל צד, חדשה כאן.',
     instrument: 'חליל',
     city: 'כפר סבא',
-    avatarUrl: '/avatars/flute.svg',
+    avatarUrl: '/avatars/flute.webp',
   },
 ]
 

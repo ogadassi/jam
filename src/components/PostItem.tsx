@@ -1,10 +1,10 @@
 import { Link } from 'react-router'
 import type { PostDetails } from '../data'
 import { formatTime } from '../formatTime'
-import { textDirection } from '../textDirection'
 import { Avatar } from './Avatar'
 import { LikeButton } from './LikeButton'
 import styles from './PostItem.module.css'
+import { PostText } from './PostText'
 
 type Props = {
   post: PostDetails
@@ -26,33 +26,28 @@ export function PostItem({ post, linksToPost = true }: Props) {
 
   return (
     <article className={styles.post}>
-      <div>
-        <h2 className={styles.name}>
-          <Link to={`/users/${author.id}`} className={styles.author}>
-            <Avatar user={author} />
-            <span className={styles.authorName}>{author.name}</span>
+      <h2>
+        <Link to={`/users/${author.id}`} className={styles.author}>
+          <Avatar user={author} />
+          <span className={styles.authorName}>{author.name}</span>
+        </Link>
+      </h2>
+      <p className={styles.details}>
+        {author.instrument}, {author.city}{' '}
+        <time className={styles.time} dateTime={post.createdAt}>
+          {formatTime(post.createdAt)}
+        </time>
+      </p>
+      <PostText post={post} address={linksToPost ? address : undefined} />
+      <div className={styles.counts}>
+        <LikeButton post={post} />
+        {linksToPost ? (
+          <Link to={address} className={styles.count}>
+            {commentCount}
           </Link>
-        </h2>
-        <p className={styles.details}>
-          {author.instrument}, {author.city}
-          <br />
-          <time dateTime={post.createdAt}>{formatTime(post.createdAt)}</time>
-        </p>
-      </div>
-      <div>
-        <p className={styles.content} dir={textDirection(post.content)}>
-          {linksToPost ? <Link to={address}>{post.content}</Link> : post.content}
-        </p>
-        <div className={styles.counts}>
-          <LikeButton post={post} />
-          {linksToPost ? (
-            <Link to={address} className={styles.count}>
-              {commentCount}
-            </Link>
-          ) : (
-            <span className={styles.count}>{commentCount}</span>
-          )}
-        </div>
+        ) : (
+          <span className={styles.count}>{commentCount}</span>
+        )}
       </div>
     </article>
   )

@@ -29,6 +29,11 @@ export function addPost(content: string): void {
   if (!isEmpty) writeStored(STORAGE_KEY, JSON.stringify(newPosts))
 }
 
+/** Whether a text has nothing to see. Some characters, such as U+200B, take no space and `trim` keeps them. */
+export function isBlank(content: string): boolean {
+  return /^[\p{White_Space}\p{Default_Ignorable_Code_Point}\p{Control}\u2800]*$/u.test(content)
+}
+
 /** Counts code points, so that a simple emoji such as 🎸 is one character and not two. */
 export function postLength(content: string): number {
   return [...content].length
@@ -48,7 +53,7 @@ function isNewPost(value: unknown): value is Post {
     id.startsWith('new-') &&
     authorId === currentUserId &&
     typeof content === 'string' &&
-    content.trim() !== '' &&
+    !isBlank(content) &&
     postLength(content) <= MAX_POST_LENGTH &&
     typeof createdAt === 'string' &&
     !Number.isNaN(Date.parse(createdAt))

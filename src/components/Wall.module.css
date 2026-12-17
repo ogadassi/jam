@@ -1,0 +1,97 @@
+.wall {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: clip;
+  background:
+    radial-gradient(60% 70% at 4% 2%, var(--ground-light), transparent 70%),
+    radial-gradient(70% 80% at 98% 98%, var(--ground-far), transparent 70%), var(--ground);
+}
+
+.wall span {
+  position: absolute;
+  line-height: 1;
+  opacity: 0.8;
+}
+
+/* The ink runs out into printed dots. */
+.gimel,
+.alef,
+.mem {
+  mask: url('/wall/dots.webp') center / cover;
+}
+
+.gimel {
+  inset-block-start: 8vh;
+  inset-inline-start: -6vw;
+  color: var(--print-violet);
+  font: 900 92vh 'Frank Ruhl Libre', serif;
+}
+
+.geresh {
+  inset-block-start: -16vh;
+  inset-inline-start: 27vw;
+  color: var(--print-pink);
+  font: 700 64vh var(--font-display);
+  rotate: 14deg;
+}
+
+.alef {
+  inset-block-start: -30vh;
+  inset-inline-start: 34vw;
+  color: var(--print-green);
+  font: 700 150vh var(--font-display);
+  rotate: -5deg;
+}
+
+.mem {
+  inset-block-start: 26vh;
+  inset-inline-end: -7vw;
+  color: var(--print-lilac);
+  font: 900 88vh Rubik, sans-serif;
+  rotate: 7deg;
+}
+
+/*
+ * Beside the posts and below the list of musicians, and never behind them, because text over its black and
+ * white parts is hard to read. In a low window it moves down, to stay below the list.
+ */
+.microphone {
+  position: absolute;
+  inset-block-end: min(-190px, 100vh - 945px);
+  inset-inline-end: calc(50vw - 735px);
+  inline-size: 540px;
+  rotate: 16deg;
+}
+
+@media (max-width: 1139px) {
+  .microphone {
+    display: none;
+  }
+}
+
+@media (max-width: 719px) {
+  .gimel {
+    inset-block-start: 40vw;
+    inset-inline-start: -12vw;
+    font-size: 108vw;
+  }
+
+  .geresh {
+    inset-block-start: 2vw;
+    inset-inline-start: 42vw;
+    font-size: 70vw;
+  }
+
+  .alef {
+    inset-block-start: 8vw;
+    inset-inline-start: 30vw;
+    font-size: 176vw;
+  }
+
+  .mem {
+    inset-block-start: 100vw;
+    inset-inline-end: -16vw;
+    font-size: 104vw;
+  }
+}

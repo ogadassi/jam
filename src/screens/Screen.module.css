@@ -1,17 +1,33 @@
-.title {
-  font: 700 4rem/0.9 var(--font-display);
+.panel {
+  composes: glass from '../components/Panel.module.css';
+  padding: 32px 24px;
 }
 
-.sectionTitle {
-  margin-block-end: 12px;
-  font: 700 3rem/0.9 var(--font-display);
+.title {
+  margin-block-end: 16px;
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.2;
 }
 
 .link {
   display: inline-flex;
   align-items: center;
+  justify-self: start;
+  gap: 8px;
   min-block-size: 44px;
+  padding-inline: 14px 18px;
+  border: 1px solid var(--edge);
+  border-radius: 999px;
+  background: var(--solid);
+  color: var(--accent);
+  font-size: 0.9375rem;
   font-weight: 600;
+}
+
+.link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 /* For screen readers only. */

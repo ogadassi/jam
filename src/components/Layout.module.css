@@ -1,5 +1,35 @@
+/* Computer: the menu, the screen and the musicians. */
+.page {
+  display: grid;
+  grid-template-columns: 236px minmax(0, 600px) 292px;
+  justify-content: center;
+  align-items: start;
+  gap: 20px;
+  padding: var(--page-margin) var(--page-margin) 80px;
+}
+
 .main {
-  max-inline-size: calc(var(--page-width) + 2 * var(--page-margin));
-  margin-inline: auto;
-  padding: 76px var(--page-margin) 80px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+
+/* Tablet: a menu of icons, and the screen. */
+@media (max-width: 1139px) {
+  .page {
+    grid-template-columns: 76px minmax(0, 600px);
+  }
+}
+
+/* Phone: the screen, between the bars of the header. */
+@media (max-width: 719px) {
+  .page {
+    display: block;
+    padding: 0 0 80px;
+  }
+
+  .main {
+    gap: 10px;
+    padding: var(--page-margin) var(--page-margin) 0;
+  }
 }
