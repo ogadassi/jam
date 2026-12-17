@@ -8,31 +8,22 @@
 }
 
 .logo {
-  --logo-size: 45px;
-
   display: flex;
   align-items: center;
-  gap: 1px;
   inline-size: max-content;
-  block-size: 56px;
+  block-size: 64px;
   padding-inline: 12px;
-  white-space: nowrap;
 }
 
-.logo span:nth-child(1) {
-  font: 900 var(--logo-size) / 1 'Frank Ruhl Libre', serif;
+.logo svg {
+  inline-size: auto;
+  block-size: 54px;
+  fill: var(--ink);
+  stroke: none;
 }
 
-.logo span:nth-child(2) {
-  font: 700 calc(var(--logo-size) * 1.15) / 1 var(--font-display);
-}
-
-.logo span:nth-child(3) {
-  font: 700 calc(var(--logo-size) * 1.5) / 1 var(--font-display);
-}
-
-.logo span:nth-child(4) {
-  font: 900 calc(var(--logo-size) * 0.9) / 1 Rubik, sans-serif;
+.pick {
+  fill: var(--logo-pick);
 }
 
 .nav {
@@ -62,6 +53,10 @@
   font-weight: 700;
 }
 
+.settings {
+  display: grid;
+}
+
 @media (max-width: 1139px) {
   .header {
     justify-items: center;
@@ -69,10 +64,12 @@
   }
 
   .logo {
-    --logo-size: 31px;
-
     block-size: 44px;
     padding-inline: 0;
+  }
+
+  .logo svg {
+    block-size: 36px;
   }
 }
 
@@ -114,6 +111,10 @@
 
   .header::after {
     display: none;
+  }
+
+  .settings {
+    display: flex;
   }
 
   /* The glass of both bars. On the header itself it would hold the bottom bar inside the header. */

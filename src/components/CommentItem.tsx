@@ -1,11 +1,13 @@
 import { Link } from 'react-router'
 import type { CommentDetails } from '../data'
 import { formatTime } from '../formatTime'
-import { textDirection } from '../textDirection'
+import { useLanguage } from '../language'
+import { ownText } from '../textDirection'
 import { Avatar } from './Avatar'
 import styles from './CommentItem.module.css'
 
 export function CommentItem({ comment }: { comment: CommentDetails }) {
+  const { language } = useLanguage()
   const { author } = comment
 
   return (
@@ -13,15 +15,17 @@ export function CommentItem({ comment }: { comment: CommentDetails }) {
       <h3>
         <Link to={`/users/${author.id}`} className={styles.author}>
           <Avatar user={author} />
-          <span className={styles.authorName}>{author.name}</span>
+          <bdi className={styles.authorName} {...ownText(author.name)}>
+            {author.name}
+          </bdi>
         </Link>
       </h3>
       <time className={styles.time} dateTime={comment.createdAt}>
-        {formatTime(comment.createdAt)}
+        {formatTime(comment.createdAt, language)}
       </time>
-      <p className={styles.content} dir={textDirection(comment.content)}>
-        {comment.content}
-      </p>
+      <div className={styles.content}>
+        <p {...ownText(comment.content)}>{comment.content}</p>
+      </div>
     </article>
   )
 }

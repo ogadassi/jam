@@ -28,11 +28,10 @@ export function useTheme() {
     document.documentElement.dataset.theme = theme
   }, [theme])
 
-  function toggleTheme() {
-    const next = theme === 'dark' ? 'light' : 'dark'
+  function setTheme(next: Theme) {
     setChoice(next)
     writeStored(STORAGE_KEY, next)
   }
 
-  return { theme, toggleTheme }
+  return { theme, setTheme }
 }

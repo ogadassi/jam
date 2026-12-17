@@ -1,11 +1,11 @@
 # Stage 1: check results
 
-- **Date:** 14 December 2026
-- **Version:** the branch `feature/glass-redesign`, which replaced the first design
-- **How:** `npm run dev` on Windows 11 with Node 24.20, in Microsoft Edge with an empty profile, starting from the original mock data. A script pressed the real buttons, links and keys.
+- **Date:** 14 December 2026, and again on 17 December 2026 after the new logo, the More menu, the new glass edge and the pressed look
+- **Version:** the branch `feature/english-first`, on top of `feature/glass-redesign`, which replaced the first design
+- **How:** `npm run dev` on Windows 11 with Node 24.20, in Microsoft Edge with an empty profile, starting from the original mock data. A script pressed the real buttons, links and keys. Every criterion ran twice: in English, and in Hebrew on a browser set to Hebrew.
 - **Who:** the coding agent ran the checks. On 14 December the project owner tried the redesign in 18 steps, on a computer and on a phone, and all of them worked. The changes that the owner then asked for are tried again before the merge.
 
-All 29 acceptance criteria of `specs/stage-1.md` passed. Criteria 18, 19 and 28 passed only after fixes, described in their notes.
+All 32 acceptance criteria of `specs/stage-1.md` passed. Criteria 18, 19 and 28 passed only after fixes, described in their notes.
 
 ## Acceptance criteria
 
@@ -22,30 +22,35 @@ All 29 acceptance criteria of `specs/stage-1.md` passed. Criteria 18, 19 and 28 
 | 9 | Long names, the 500-character post and the long address are fully readable | Passed | At 320 pixels they wrap, and nothing goes outside the screen |
 | 10 | Every empty state shows its message | Passed | The Feed with `npm run dev:empty`, the profile of תמר גל, and a post without comments |
 | 11 | A user without a photo is shown with the first letters of their name | Passed | מאיה אלון is shown as מא |
-| 12 | All screens run right to left, and mixed text is in the correct order | Passed | Read the mixed-language post, and the post that starts with an English word |
+| 12 | All screens run left to right in English and right to left in Hebrew. What users wrote is in the correct order in both | Passed | In both languages: the mixed-language post, the post that starts with an English word, an English post, and the details beside the time. Comments line up with their author's name. A Hebrew bio on a profile stands on its own side in the English interface, and what users wrote is marked with its own language for screen readers |
 | 13 | A valid post is shown first in the Feed, and is still there after a refresh | Passed | Published, then reloaded |
 | 14 | An empty post, or one with only characters that cannot be seen, is not created, and a message is shown | Passed | The same message, and no new post, for an empty field, for spaces, and for 3 texts of characters such as U+200B |
 | 15 | 500 characters are accepted. 501 are not, a message is shown, and the text stays | Passed | A post of 500 characters was published. With 501, the message showed the number, no post was created, and all 501 characters stayed in the field |
 | 16 | A like raises the number by one, and a second press lowers it. The state is the same everywhere | Passed | 4 to 5, back to 4, then 5 on the Feed, the post and the profile, and after a reload |
-| 17 | The app starts in the device's mode. The button switches it, and the choice is kept | Passed | Started light and dark with the device. After switching to light on a dark device, it stayed light after a reload |
-| 18 | Text has a contrast ratio of at least 4.5 to 1 in both modes | Passed after a fix | The lowest is 5.3 in light mode and 7.2 in dark mode. Every line of text, and the error message of the post form, was compared with the pixels behind it on the Feed, a post, three profiles and "not found", at 16 window sizes from 320 x 640 to 2560 x 1440 and several scroll positions. See the note below |
+| 17 | The app starts in the device's mode. Light and Dark in the More menu switch it, and the choice is kept | Passed | Started light and dark with the device. After choosing Light on a dark device, the panel stayed open and the app stayed light after a reload |
+| 18 | Text has a contrast ratio of at least 4.5 to 1 in both modes | Passed after a fix | The lowest is 5.2 in light mode and 7.2 in dark mode, in either language. Every line of text, and the error message of the post form, was compared with the pixels behind it on the Feed, a post, three profiles and "not found", at 16 window sizes from 320 x 640 to 2560 x 1440 and several scroll positions. See the note below |
 | 19 | Every action works with the keyboard alone, and the focus is visible | Passed after a fix | Every stop of the Tab key is on the screen, uncovered, and has an outline. Space likes a post, and Enter opens a link. See the note below |
 | 20 | The Console shows no errors or warnings | Passed | None on any screen |
 | 21 | No screen or component imports mock data directly | Passed | No import of the mock data file from outside `src/data/` |
 | 22 | `npm run build` and `npm run lint` finish without errors | Passed | Both |
-| 23 | The layout has three columns at 1280 pixels, two at 768 and one at 390 | Passed | The Feed, a post and a profile at each width |
+| 23 | The layout has three columns at 1280 pixels, two at 768 and one at 390, and is mirrored in Hebrew | Passed | The Feed, a post and a profile at each width, in both languages |
 | 24 | The menu and the bars stay in place and never cover the end of the page | Passed | After scrolling to the end of the Feed, the last post is fully seen at all three widths |
 | 25 | The list of musicians shows the 7 other users, and each one opens that user's profile | Passed | Pressed all 7 |
 | 26 | Every button and navigation link is at least 44 pixels high | Passed | Measured on all 20 addresses at 9 widths |
 | 27 | When the device asks for less transparency, every panel is solid | Passed | No glass was left on the Feed, 2 posts, 2 profiles and "not found", at 1280 and 390 pixels |
-| 28 | A text of more than 5 lines is cut, and המשך קריאה opens all of it | Passed after a fix | The 500-character post, in the Feed and on the profile, at 1280 and 390 pixels. No shorter text has the button. The post screen shows all 500 characters. The back button returns to exactly the same place. See the note below |
-| 29 | Only the menu and the list of musicians bend the wall at their edge | Passed | Both at 1280 pixels, only the menu at 768, and nothing at 390, on the Feed, a post and a profile |
+| 28 | A text of more than 5 lines is cut, and Read more opens all of it | Passed after a fix | The 500-character post, in the Feed and on the profile, at 1280 and 390 pixels. No shorter text has the button. The post screen shows all 500 characters. The back button returns to exactly the same place. See the note below |
+| 29 | Only the menu and the list of musicians bend the wall at their edge, with a frosted edge, a colour fringe and a light on the rim | Passed | Both at 1280 pixels, only the menu at 768, and nothing at 390, on the Feed, a post and a profile. Close-up pictures in both modes showed the frosted edge, a thin blue and red fringe and a white rim. Scrolling stayed as fast as with no bend at all |
+| 30 | The app opens in English and switches to Hebrew in the More menu, and the choice is kept | Passed | On a browser set to Hebrew it opened in English. With 501 characters in the form, choosing עברית switched every text, the direction and the error message, and kept the text. The choice stayed on another screen and after a reload, and so did the way back. A broken saved value opens English |
+| 31 | The More menu opens and closes as the spec says, also by keyboard alone | Passed | At 1280, 768 and 390 pixels, in both languages: the button and Enter opened it with focus on the current appearance, and the button closed it. Esc, Tab after the last choice and Shift+Tab before the first closed it and put focus on the button. The arrow keys moved between Light and Dark. A press outside closed it |
+| 32 | On a touch screen a press shows the pressed look of the app, and no highlight of the browser | Passed | On an emulated phone, a link, a like and the More button had no tap highlight of the browser, and dimmed to 60% when tapped, then faded back |
 
 ### Note on criterion 18
 
 The first check used one window height, and passed. The review of the branch then found that at other window sizes a post could scroll over the dark microphone on the wall, and its text was hard to read: 3.3 to 1 at the lowest. The microphone now stands beside the posts and never behind them, and is shown only on a computer. The number of posts on a profile moved from the wall into the panel. The check was repeated at 13 window sizes.
 
 Later, the list of musicians became glass too. In a low window the microphone was then seen through the list, and its text was hard to read: 3.3 to 1 at the lowest. In a low window the microphone now moves down and stays below the list. The check was repeated at 16 window sizes, with 3 more low ones.
+
+In English the error message of the post form stands over the violet J of the wall, and measured 4.6 to 1. Its red is now a little darker.
 
 ### Note on criterion 19
 
@@ -89,3 +94,7 @@ The coding agent broke the cycle of `CLAUDE.md` three times, and said so only la
 
 - A real screen reader. The labels, roles and states were checked in the page only.
 - Browsers that are not based on Chromium, such as Safari and Firefox.
+
+### Note on criterion 32
+
+The phone was emulated in Edge. Chrome marks a short tap as pressed when the finger lifts, so the check read the look as it faded back. With a mouse held down, the button stays dimmed until it is released. A held finger on a real phone was not tried.

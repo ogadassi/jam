@@ -2,7 +2,7 @@
 
 ## Goal
 
-Jam (ג׳אם) is a social network for musicians and bands in Israel. Members share what they play, find people to play with, and tell others about gigs.
+Jam is a social network for musicians and bands everywhere. Members share what they play, find people to play with, and tell others about gigs.
 
 ## Community and users
 
@@ -11,7 +11,7 @@ Jam (ג׳אם) is a social network for musicians and bands in Israel. Members sh
 
 There is one type of account. A band is a user whose name is the band's name. There are no moderators or administrators.
 
-The interface is in Hebrew, and every screen runs right to left. Posts can contain Hebrew, English and numbers together.
+The name is Jam in every language. The interface is in English, from left to right, and the user can switch it to Hebrew, from right to left. What users write is never translated. It keeps the direction of its own language, and one text can contain Hebrew, English and numbers together.
 
 ## What a user does
 
@@ -52,7 +52,7 @@ The spec of each stage says which capabilities are built in it.
 - Private profiles and follow requests.
 - Roles inside a band account.
 - A native mobile app.
-- Interface languages other than Hebrew.
+- Interface languages other than English and Hebrew, and translation of what users write.
 
 ## Entities
 
@@ -108,11 +108,13 @@ These are the technologies that the course recommends. A SQL database also fits 
 
 The app has the layout and the sizes of a familiar social network. Its character comes from what is behind the content: a wall printed like a gig poster, with the content on glass panels in front of it.
 
-- **Wall:** the letters of ג׳אם, very large, each in a different typeface, printed in violet, pink and green dots. On a computer there is also a microphone, beside the posts and never behind them. The wall does not move when the page scrolls.
-- **Panels:** the content is on panels of frosted glass, through which the wall is seen blurred. On a computer and a tablet, the menu and the list of musicians also bend the wall at their edge, as thick glass does. The panels that scroll do not, because it makes scrolling slow. Only browsers based on Chromium, such as Chrome and Edge, can draw the bent edge. Other browsers show the blur alone. When the device asks for less transparency, all panels are solid.
+- **Wall:** the letters of Jam, very large, each in a different typeface, printed in violet, pink and green dots. On a computer there is also a microphone, beside the posts and never behind them. The wall does not move when the page scrolls.
+- **Logo:** the word jam in heavy lowercase letters, where the dot of the j is a guitar pick. The tab icon is the j with its pick.
+- **Panels:** the content is on panels of frosted glass, through which the wall is seen blurred. On a computer and a tablet, the menu and the list of musicians also bend the wall at their edge, as thick glass does: near the edge the frosted wall is pushed outward, a thin blue and red fringe runs along the rim, as through a prism, and a thin light runs along the rim. The panels that scroll do not, because it makes scrolling slow. Only browsers based on Chromium, such as Chrome and Edge, can draw the bent edge. Other browsers show the blur alone. When the device asks for less transparency, all panels are solid.
 - **The accent green** marks only the current screen, a like, the main button, links back and the focused element.
 - **Photos** are round.
-- **Typefaces:** all text uses IBM Plex Sans Hebrew, with Geist for English and numbers. Only the logo, the wall, the first letters that replace a missing photo, and the name and cover of a profile use display typefaces. The name on a profile is in one of six display typefaces, and it is always the same one for the same user.
-- The app starts in the device's mode. A button in the menu switches it, and the browser remembers the choice.
+- **Typefaces:** all text uses Geist for English and numbers, and IBM Plex Sans Hebrew for Hebrew. Only the logo, the wall, the first letters that replace a missing photo, and the name and cover of a profile use display typefaces. The name on a profile is in one of six display typefaces, and it is always the same one for the same user.
+- The app starts in English and in the device's mode. The More menu switches the language and the mode, and the browser remembers both choices.
+- Pressing a button or a link on a touch screen shows a short pressed look in the colours of the app, never the browser's own highlight.
 - Text has a contrast ratio of at least 4.5 to 1 in both modes.
 - Every action works with the keyboard, and the focused element is visible.

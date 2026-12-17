@@ -1,23 +1,30 @@
 <!doctype html>
-<html lang="he" dir="rtl">
+<html lang="en" dir="ltr">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="ג׳אם: הרשת החברתית של מוזיקאים ולהקות" />
-    <title>ג׳אם</title>
+    <meta name="description" content="Jam: the social network for musicians and bands" />
+    <title>Jam</title>
     <script>
-      // Sets the mode before the first paint, so that a dark page does not flash white.
-      // src/theme/useTheme.ts uses the same key and the same rule.
+      // Sets the mode and the direction before the first paint, so that a dark page does not flash white
+      // and a Hebrew page does not jump to the other side.
+      // src/theme/useTheme.ts and src/language.ts use the same keys and the same rules.
       (function () {
         var mode = null
+        var language = null
         try {
           mode = localStorage.getItem('jam.theme')
+          language = localStorage.getItem('jam.language')
         } catch {}
         if (mode !== 'light' && mode !== 'dark') {
           mode = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
         }
         document.documentElement.dataset.theme = mode
+        if (language === 'he') {
+          document.documentElement.lang = 'he'
+          document.documentElement.dir = 'rtl'
+        }
       })()
     </script>
   </head>

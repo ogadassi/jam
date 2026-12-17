@@ -4,10 +4,12 @@ import styles from './Wall.module.css'
 export function Wall() {
   return (
     <div className={styles.wall} aria-hidden="true">
-      <span className={styles.gimel}>ג</span>
-      <span className={styles.geresh}>׳</span>
-      <span className={styles.alef}>א</span>
-      <span className={styles.mem}>ם</span>
+      {/* The name is read from left to right in both languages. */}
+      <div dir="ltr">
+        <span className={styles.j}>J</span>
+        <span className={styles.a}>a</span>
+        <span className={styles.m}>m</span>
+      </div>
       <img className={styles.microphone} src="/wall/microphone.webp" alt="" />
     </div>
   )

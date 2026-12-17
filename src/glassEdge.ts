@@ -1,9 +1,11 @@
-// The bent edge of a glass panel. Near the edge, an SVG filter shows the wall from further inside the panel,
-// clear and curved, as thick glass does. A picture tells the filter what to do with each pixel:
-// red is the movement along x, green the movement along y, and blue how much of the clear wall is seen.
+// The bent edge of a glass panel, as thick glass bends what is behind it. Near the edge the frosted wall is pushed
+// outward. Along the rim run a thin blue and red fringe, as a prism splits light, and a soft white light.
+// Splitting the colours of the wall itself took three bends, and made scrolling half as fast.
+// A picture tells the filter what to do with each pixel: red is the movement along x, green the movement along y,
+// and blue how strongly the edge acts there, from 0 inside to 1 at the rim.
 
 const BAND = 28
-const BEND = 34
+const BEND = 40
 
 // Other browsers accept such a filter, but draw nothing with it. They keep the plain blur.
 const canBend = /Chrome\//.test(navigator.userAgent)
@@ -56,13 +58,20 @@ function filterMarkup(id: string, panel: HTMLElement): string {
   return `
     <filter id="${id}" ${area} filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
       <feImage href="${movement(width, height, radius)}" ${area} preserveAspectRatio="none" result="movement" />
-      <feGaussianBlur in="SourceGraphic" stdDeviation="9" result="frosted" />
-      <feDisplacementMap in="SourceGraphic" in2="movement" scale="${2 * BEND}" xChannelSelector="R" yChannelSelector="G" result="bent" />
-      <feColorMatrix in="movement" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 1 0 0" result="edge" />
-      <feComposite in="bent" in2="edge" operator="in" result="bentEdge" />
+      <feGaussianBlur in="SourceGraphic" stdDeviation="9" edgeMode="duplicate" result="frosted" />
+      <feDisplacementMap in="frosted" in2="movement" scale="${2 * BEND}" xChannelSelector="R" yChannelSelector="G" result="bent" />
+      <!-- The light along the rim, by how close to the edge: a blue fringe about 6 pixels in, a red one about 3
+           pixels in, and white right at the edge. One layer for all three keeps scrolling smooth. -->
+      <feColorMatrix in="movement" values="0 0 1 0 0  0 0 1 0 0  0 0 1 0 0  0 0 1 0 0" />
+      <feComponentTransfer result="light">
+        <feFuncR type="table" tableValues="0.35 0.35 0.35 0.35 0.35 0.35 0.35 0.6 1 1 1" />
+        <feFuncG type="table" tableValues="0.55 0.55 0.55 0.55 0.55 0.55 0.55 0.4 0.3 0.7 1" />
+        <feFuncB type="table" tableValues="1 1 1 1 1 1 1 0.8 0.35 0.75 1" />
+        <feFuncA type="table" tableValues="0 0 0 0 0 0.03 0.12 0.14 0.16 0.24 0.4" />
+      </feComponentTransfer>
       <feMerge>
-        <feMergeNode in="frosted" />
-        <feMergeNode in="bentEdge" />
+        <feMergeNode in="bent" />
+        <feMergeNode in="light" />
       </feMerge>
     </filter>`
 }

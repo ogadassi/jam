@@ -1,6 +1,6 @@
-# Jam (ג׳אם)
+# Jam
 
-A social network for musicians and bands. The interface is in Hebrew and runs right to left.
+A social network for musicians and bands. The interface is in English, and the More menu switches it to Hebrew, from right to left.
 
 This is the final project of the 10x Developer course. It is built in five stages, and each stage extends the same system.
 
